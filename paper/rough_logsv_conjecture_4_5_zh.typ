@@ -84,7 +84,7 @@ $
   (dif S_t) / S_t &= sigma_t dif W_t^((0)), \
   sigma_t &= sigma_0 + integral_0^t K(t-s) [ (kappa_1 + kappa_2 sigma_s)(theta - sigma_s) dif s + beta sigma_s dif W_s^((0)) + epsilon.alt sigma_s dif W_s^((1)) ],
 $ <eq:model>
-其中 $W^((0)), W^((1))$ 为相互独立的标准布朗运动，$sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$beta in RR$，$epsilon.alt >= 0$，$K$ 为 Riemann--Liouville 分数阶核：
+其中 $S_0 > 0$ 为初始远期价格，$W^((0)), W^((1))$ 为相互独立的标准布朗运动，$sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$beta in RR$，$epsilon.alt >= 0$，$K$ 为 Riemann--Liouville 分数阶核：
 $
   K(t) = t^(H - 1/2) / Gamma(H + 1/2) = t^(alpha - 1) / Gamma(alpha), quad H in (0, 1/2], quad alpha := H + 1/2 in (1/2, 1].
 $ <eq:kernel>
@@ -101,7 +101,7 @@ $ <eq:kernel>
 = 主要结果
 
 #thmblock([定理 1（适用于全体 $H in (0, 1\/2]$ 的统一鞅性必要条件）])[
-  设 $(S, sigma)$ 为由 @eq:model 与核函数 @eq:kernel 定义的唯一连续全局非负解，其中 $H in (0, 1\/2]$，$sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$epsilon.alt >= 0$ 且 $beta in RR$（于是 $c_0 = kappa_1 theta >= 0$；参见 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2])）。若 $beta > kappa_2$，则
+  设 $(S, sigma)$ 为由 @eq:model 与核函数 @eq:kernel 定义的唯一连续全局非负解，其中 $H in (0, 1\/2]$，$S_0 > 0$，$sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$epsilon.alt >= 0$ 且 $beta in RR$（于是 $c_0 = kappa_1 theta >= 0$；参见 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2])）。若 $beta > kappa_2$，则
   $
     EE_QQ [S_T] < S_0, quad forall T > 0.
   $ <eq:strict-local>
@@ -110,7 +110,7 @@ $ <eq:kernel>
 将定理 1 与 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 结合，即可得到整个 Hurst 区间 $H in (0, 1\/2]$ 上的真鞅刻画边界：
 
 #thmblock("推论 2（精确鞅性边界）")[
-  对任意 $H in (0, 1\/2]$、$sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$、$beta in RR$ 及任意 $T > 0$，@eq:model 中的远期价格 $S$ 在 $[0, T]$ 上为真 $QQ$-鞅当且仅当 $kappa_2 >= beta$。
+  对任意 $H in (0, 1\/2]$、$S_0 > 0$、$sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$、$beta in RR$ 及任意 $T > 0$，@eq:model 中的远期价格 $S$ 在 $[0, T]$ 上为真 $QQ$-鞅当且仅当 $kappa_2 >= beta$。
 ]
 
 *证明。* 必要性（$kappa_2 >= beta$）由定理 1 在上述全部参数下给出。对于充分性（$kappa_2 >= beta$），#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 在其基本设定 $epsilon.alt > 0$ 下对所有 $H in (0, 1\/2]$ 与 $kappa_1 >= 0$ 证明了该结论（其适定性依据 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 仅要求 $c_0 = kappa_1 theta >= 0$ 与 $theta.alt >= 0$；在 $H = 1\/2$ 处亦参见 #cite(<sepp2023lognormal>, form: "prose", supplement: [Theorem 3.7])）。在边界 $epsilon.alt = 0$ 处：若 $beta != 0$，则 $theta.alt = abs(beta) > 0$，#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 的证明原封不动适用；若 $beta = epsilon.alt = 0$，则 $theta.alt = 0$，由 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 知 $sigma$ 为 $[0, T]$ 上的确定性有界函数，故 $S$ 亦为真 $QQ$-鞅。 #h(1fr) $square$
@@ -154,7 +154,7 @@ $
     delta_0(dif s) & "若 " alpha = 1.
   )
 $
-对每个 $n >= 1$，定义停时 $tau_n := inf{ t in [0, T] : hat(sigma)_t >= n } and T$、停过程 $Z_t^(tau_n) := Z_(t and tau_n)$，以及卷积过程 $X_t^((n)) := (K * dif Z^(tau_n))_t$ 的一个联合可测修正。在 $[0, tau_n]$ 上因 $hat(sigma)_s <= n$，半鞅 $Z^(tau_n)$ 的漂移与扩散被积函数一致有界。应用 #cite(<abijaber2019affine>, form: "prose", supplement: [Lemma 2.6]) 的随机 Fubini 引理，可得对 Lebesgue-a.e. $t in [0, T]$ 均有 $(L * X^((n)))_t = ((L * K) * dif Z^(tau_n))_t = Z_t^(tau_n)$，$hat(QQ)_M$-a.s.。此外，由随机积分的局部性，对每个固定的 $u in [0, T]$，在事件 ${tau_n = T}$ 上 $hat(QQ)_M$-a.s. 成立 $X_u^((n)) = hat(sigma)_u - sigma_0$ 且 $Z_u^(tau_n) = Z_u$；由乘积空间 $Omega times [0, T]$ 上的 Tonelli 定理，在 ${tau_n = T}$ 上上述等式对 Lebesgue-a.e. $u in [0, T]$ 成立，$hat(QQ)_M$-a.s.。由于 $L$ 是 $[0, T]$ 上的有限非负 Borel 测度，与 $L$ 作卷积保持 Lebesgue 零测集不变（由 Tonelli 定理，即便 $L$ 在 $0$ 处含原子亦成立）。再取 $union.big_(n >= 1) {tau_n = T}$（由 $hat(sigma)$ 样本连续性知其具有 $hat(QQ)_M$ 全测度），便得对 Lebesgue-a.e. $t in [0, T]$ 成立 $Z_t = (L * (hat(sigma) - sigma_0))_t$，$hat(QQ)_M$-a.s.。最后，由于左端 $Z$ 连续，而零延拓 $u |-> (hat(sigma)_u - sigma_0) bb(1)_({u >= 0})$ 在 $RR$ 上连续（因 $hat(sigma)_0 - sigma_0 = 0$），由控制收敛定理可知右端对任意有限测度 $L$ 亦关于 $t in [0, T]$ 连续，从而得到逐轨反演公式：
+对每个整数 $n > sigma_0$，令 $tau_n := inf{ t in [0, T] : hat(sigma)_t >= n } and T$，并置 $Z_t^(tau_n) := Z_(t and tau_n)$。由于 $hat(sigma)$ 连续且 $hat(sigma)_0 = sigma_0 < n$，故在 $[0, tau_n]$ 上有 $hat(sigma)_s <= n$。于是停过程漂移密度 $bb(1)_([0, tau_n])(s) [c_0 + A_M hat(sigma)_s + q hat(sigma)_s^2]$ 有界，且停过程鞅 $M_t^((n)) := integral_0^t bb(1)_([0, tau_n])(s) theta.alt hat(sigma)_s dif hat(B)_s^M$ 连续且平方可积，其二次变差为 $chevron.l M^((n)) chevron.r_t = integral_0^t bb(1)_([0, tau_n])(s) theta.alt^2 hat(sigma)_s^2 dif s$，密度被 $theta.alt^2 n^2$ 控制（特别地局部有界）。将 $Z^(tau_n)$ 写作 $Z^(tau_n) = D^((n)) + M^((n))$，其中 $D_t^((n)) := integral_0^t bb(1)_([0, tau_n])(s) [c_0 + A_M hat(sigma)_s + q hat(sigma)_s^2] dif s$，并取 $X^((n)) := K * dif Z^(tau_n)$ 在 $Omega times [0, T]$ 上的一个联合可测修正。对 $M^((n))$ 应用 #cite(<abijaber2019affine>, form: "prose", supplement: [Lemma 2.1])，结合 $K * L = 1$ a.e. 与 $M_0^((n)) = 0$，得 $(L * (K * dif M^((n))))_t = ((L * K) * dif M^((n)))_t = M_t^((n))$，对每个 $t in [0, T]$ 成立。对漂移部分，由 $K in L^2([0, T])$、$L([0, T]) < infinity$ 以及停过程漂移密度的有界性可知相关积分绝对可积，故应用确定性 Fubini 定理并利用 $K * L = 1$ 得 $(L * (K * dif D^((n))))_t = integral_0^t (K * L)(t - s) bb(1)_([0, tau_n])(s) [c_0 + A_M hat(sigma)_s + q hat(sigma)_s^2] dif s = D_t^((n))$，对每个 $t in [0, T]$ 成立。两式相加即得 $(L * X^((n)))_t = Z_t^(tau_n)$，对每个固定的 $t in [0, T]$ 成立，$hat(QQ)_M$-a.s.。（此处不能直接套用 #cite(<abijaber2019affine>, form: "prose") 的引理 2.6：在 $tau_n$ 处停止后，漂移与扩散系数仅是有界可料过程而非连续过程，其连续性假设不成立；#cite(<abijaber2019affine>, form: "prose", supplement: [Lemma 2.1]) 与确定性 Fubini 定理的组合才是正确的替代论证。）在 ${tau_n = T}$ 上，由随机积分的局部性与 @eq:tilted 得 $Z^(tau_n) = Z$ 于 $[0, T]$ 上成立，且对每个固定的 $u in [0, T]$ 有 $X_u^((n)) = (K * dif Z)_u = hat(sigma)_u - sigma_0$，$hat(QQ)_M$-a.s.。由乘积空间 $Omega times [0, T]$ 上的 Tonelli 定理，在 ${tau_n = T}$ 上上述等式对 Lebesgue-a.e. $u in [0, T]$ 成立，$hat(QQ)_M$-a.s.。因 $L$ 是 $[0, T]$ 上的有限非负 Borel 测度，对 $f in L^1([0, T])$ 由 Tonelli 定理有 $integral_0^T |(L * f)(t)| dif t <= L([0, T]) integral_0^T |f(u)| dif u$，故 $f = g$ a.e. 蕴含 $L * f = L * g$ a.e.；于是对 Lebesgue-a.e. $t in [0, T]$，在 ${tau_n = T}$ 上有 $(L * X^((n)))_t = (L * (hat(sigma) - sigma_0))_t$，$hat(QQ)_M$-a.s.。由于 $hat(sigma)$ 在 $[0, T]$ 上连续且有限，在某个全测度事件上对每个 $omega$ 存在 $n > sigma_0$ 使 $tau_n = T$；以 $union.big_(n > sigma_0) {tau_n = T}$ 穷尽 $Omega$，便得对 Lebesgue-a.e. $t in [0, T]$ 成立 $Z_t = (L * (hat(sigma) - sigma_0))_t$，$hat(QQ)_M$-a.s.。等式两端关于 $t in [0, T]$ 连续：$Z$ 连续，右端由控制收敛定理连续，因为 $u |-> (hat(sigma)_u - sigma_0) bb(1)_({u >= 0})$ 在 $RR$ 上连续（由 $hat(sigma)_0 - sigma_0 = 0$），且 $L([0, T]) < infinity$。于是该恒等式对 $[0, T]$ 中所有 $t$ 同时几乎必然成立，从而得到逐轨反演公式：
 $
   Z_t = (L * (hat(sigma) - sigma_0))_t = integral_([0, t]) (hat(sigma)_(t-r) - sigma_0) L(dif r), quad forall t in [0, T], quad hat(QQ)_M"-a.s."
 $ <eq:Z-inv>
@@ -251,7 +251,7 @@ $ <eq:W2-def>
 及其总质量 $I_0(T) := integral_0^T W_2(s) dif s$。
 
 #thmblock("定理 3（具非负第一类预解核的一般核函数鞅性必要条件）")[
-  设 $T > 0$，$K in L^2([0, T])$ 在 $[0, T]$ 上存在非负有限第一类预解核 $L$，即 $L([0, T]) < infinity$ 且对几乎所有 $t in (0, T]$ 满足 $(K * L)(t) = integral_([0, t]) K(t - r) L(dif r) = 1$。假设 $(S, sigma)$ 为 @eq:model 在 $[0, T]$ 上的连续非负解，且参数满足 $sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$epsilon.alt >= 0$ 及 $beta > kappa_2$。则：
+  设 $T > 0$，$K in L^2([0, T])$ 在 $[0, T]$ 上存在非负有限第一类预解核 $L$，即 $L([0, T]) < infinity$ 且对几乎所有 $t in (0, T]$ 满足 $(K * L)(t) = integral_([0, t]) K(t - r) L(dif r) = 1$。假设 $(S, sigma)$ 为 @eq:model 在 $[0, T]$ 上的连续非负解，且参数满足 $S_0 > 0$，$sigma_0 > 0$，$theta > 0$，$kappa_1 >= 0$，$kappa_2 >= 0$，$epsilon.alt >= 0$ 及 $beta > kappa_2$。则：
   1. 导出权重 @eq:W2-def 自动满足三条结构估计：
      - *(i) 严格正主导质量*：$I_0(T) = integral_0^T W_2(s) dif s > 0$；
      - *(ii) 主区间一致控制*：对任意 $delta in (0, T)$，
@@ -284,7 +284,7 @@ $ <eq:W2-def>
 
 接下来用反证法证明 $EE_QQ [S_T] < S_0$。反设 $EE_QQ [S_T] = S_0$。逐字沿用第 3 节第一步，对任意使 $A_M := c_1 + theta.alt M > 0$ 的常数 $M > 0$，均可构造等价概率测度 $hat(QQ)_M tilde QQ$ 及标准 $hat(QQ)_M$-布朗运动 $hat(B)^M$，使得 $hat(sigma)$ 在 $[0, T]$ 上连续非负且满足 $hat(sigma) - sigma_0 = K * dif Z$，其中 $Z$ 由 式 8 给出。
 
-因 $K in L^2([0, T])$ 且 $L$ 为 $[0, T]$ 上满足 $K * L equiv 1$ 的非负有限测度，第 3.2 节基于停时 $tau_n = inf{ t in [0, T] : hat(sigma)_t >= n } and T$、取 $X^((n)) := (K * dif Z^(tau_n))$ 联合可测修正、#cite(<abijaber2019affine>, form: "prose", supplement: [Lemma 2.6])、乘积空间 Tonelli 定理以及由 $hat(sigma)_0 - sigma_0 = 0$ 与控制收敛定理得到的连续性论证原封不动地成立，给出 $hat(QQ)_M$-a.s. 逐轨反演 $Z_t = integral_([0, t]) (hat(sigma)_(t - r) - sigma_0) L(dif r)$（$forall t in [0, T]$）。用检验函数 $phi(u) = (T - u)^2$ 分部积分得 $integral_0^T (T - u)^2 dif Z_u = 2 integral_0^T (T - u) Z_u dif u$。应用 Fubini 定理（由 $hat(sigma)$ 在 $[0, T]$ 上连续及 $L([0, T]) < infinity$ 保证逐轨成立）并作变量替换 $s = u - r$：
+因 $K in L^2([0, T])$ 且 $L$ 为 $[0, T]$ 上满足 $K * L equiv 1$ 的有限非负测度，修正后的第 3.2 节局部化论证原封不动适用：对整数 $n > sigma_0$，令 $tau_n := inf{ t in [0, T] : hat(sigma)_t >= n } and T$，并按第二步分解 $Z^(tau_n) = D^((n)) + M^((n))$，取 $X^((n)) := K * dif Z^(tau_n)$ 的联合可测修正；在 $[0, tau_n]$ 上 $hat(sigma)_s <= n$，故停过程漂移密度有界，且 $chevron.l M^((n)) chevron.r_t = integral_0^t bb(1)_([0, tau_n])(s) theta.alt^2 hat(sigma)_s^2 dif s$ 的密度被 $theta.alt^2 n^2$ 控制；由 #cite(<abijaber2019affine>, form: "prose", supplement: [Lemma 2.1]) 与确定性 Fubini 定理得 $(L * X^((n)))_t = Z_t^(tau_n)$ 对每个固定的 $t in [0, T]$ 成立；在 ${tau_n = T}$ 上有 $Z^(tau_n) = Z$，且对每个固定的 $u$ 有 $X_u^((n)) = (K * dif Z)_u = hat(sigma)_u - sigma_0$，$hat(QQ)_M$-a.s.。对乘积空间 $Omega times [0, T]$ 应用 Tonelli 定理可得该等式对 Lebesgue-a.e. $u$ 成立；再利用第二步的卷积不等式（$f = g$ a.e. 蕴含 $L * f = L * g$ a.e.）得 $(L * X^((n)))_t = (L * (hat(sigma) - sigma_0))_t$ 对 Lebesgue-a.e. $t$ 成立；以 $union.big_(n > sigma_0) {tau_n = T}$ 穷尽 $Omega$ 后可得 $Z_t = integral_([0, t]) (hat(sigma)_(t - r) - sigma_0) L(dif r)$ 对 Lebesgue-a.e. $t in [0, T]$ 成立；最后由 $hat(sigma)_0 - sigma_0 = 0$ 与控制收敛定理得到关于 $t$ 的连续性，升级为对一切 $t in [0, T]$ 成立，$hat(QQ)_M$-a.s.。用检验函数 $phi(u) = (T - u)^2$ 分部积分得 $integral_0^T (T - u)^2 dif Z_u = 2 integral_0^T (T - u) Z_u dif u$。应用 Fubini 定理（由 $hat(sigma)$ 在 $[0, T]$ 上连续及 $L([0, T]) < infinity$ 保证逐轨成立）并作变量替换 $s = u - r$：
 $
   2 integral_0^T (T - u) integral_([0, u]) (hat(sigma)_(u - r) - sigma_0) L(dif r) dif u &= integral_0^T (hat(sigma)_s - sigma_0) ( 2 integral_([0, T - s]) (T - s - r) L(dif r) ) dif s \
   &= integral_0^T W_2(s) (hat(sigma)_s - sigma_0) dif s.
@@ -311,7 +311,7 @@ $
 回顾核函数 $K : (0, infinity) -> [0, infinity)$ 称为*完全单调（completely monotone）*，若其在 $(0, infinity)$ 上 $C^infinity$ 光滑且对所有 $t > 0$ 与 $k >= 0$ 满足 $(-1)^k K^((k))(t) >= 0$。由 #cite(<gripenberg1990volterra>, form: "prose", supplement: [Theorem 5.5.4]) 的经典定理，任意非零完全单调核 $K in L^1_"loc"(RR_+)$ 在任意 $[0, T]$ 上均存在唯一的非负第一类预解核 $L$ 且满足 $L([0, T]) < infinity$。因此定理 3 直接推得：
 
 #thmblock("推论 4（全体非零完全单调 L² 核）")[
-  设 $K in L^2_"loc"(RR_+)$ 为任意非零完全单调核，并设 @eq:model 存在连续全局非负解 $(S, sigma)$，满足 $sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$ 及 $beta > kappa_2$。则对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。
+  设 $K in L^2_"loc"(RR_+)$ 为任意非零完全单调核，并设 @eq:model 存在连续全局非负解 $(S, sigma)$，满足 $S_0 > 0$、$sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$ 及 $beta > kappa_2$。则对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。
 ]
 
 == 金融波动率典型核族的显式验证

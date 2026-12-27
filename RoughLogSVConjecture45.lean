@@ -22,9 +22,11 @@
         `1 < exp ε₀` (Eq. 22 & Eq. 24).
   * Layer 2 (Stochastic Calculus Interface — Explicit minimal assumptions):
       Since Mathlib4 does not yet contain full continuous-time stochastic
-      calculus (Girsanov's theorem for Volterra SDEs, stochastic Fubini for
-      singular kernels / Abi Jaber–Larsson–Pulido 2019 Lemma 2.6, and
-      Doléans–Dade exponential supermartingales), these three exact stochastic
+      calculus (Girsanov's theorem for Volterra SDEs, stopped Volterra
+      resolvent inversion via Abi Jaber–Larsson–Pulido 2019 Lemma 2.1 plus
+      deterministic Fubini (Lemma 2.6's continuity hypothesis does not apply
+      after stopping), and Doléans–Dade exponential supermartingales), these
+      three exact stochastic
       inputs from Steps 3.1–3.3 are isolated as fields of the structure
       `VolterraMartingaleInterface`.
   * Layer 3 (End-to-End Main Theorem `conjecture_4_5`):
@@ -647,12 +649,16 @@ continuous-time stochastic analysis inputs from Sections 3.1–3.3 of the paper
    equivalent probability measure `Q_hat_M` under which `σ` remains a.s.
    continuous and non-negative on `[0, T]`, and satisfies Eq. (7).
 2. **Step 3.2 (`resolvent_quadratic_test_identity`)**:
-   First-kind Volterra resolvent inversion (Abi Jaber–Larsson–Pulido 2019,
-   Lemma 2.6 + localization `τ_n`), Itô integration by parts with
-   `φ(u) = (T - u)^2` (Mitidieri–Pohozaev 2001), and Fubini's theorem yield the
-   pathwise Volterra test identity Eq. (12) in terms of the raw resolvent weight
-   `W₂(s)` `Q_hat_M`-a.s. (The deterministic Gamma/Beta evaluation of `W₂(s)` and
-   `σ₀ ∫_0^T W₂(s) ds` is proved unconditionally in Layer 1.)
+   First-kind Volterra resolvent inversion for the stopped process: at the
+   localization time `τ_n`, the coefficients `1_[0, τ_n] b` and `1_[0, τ_n] σ`
+   are only bounded/predictable, not continuous, so Abi Jaber–Larsson–Pulido
+   2019 Lemma 2.6 does not apply; instead, Lemma 2.1 (convolution associativity
+   for the stopped martingale part) plus deterministic Fubini for the stopped
+   drift yield the inversion. Itô integration by parts with `φ(u) = (T - u)^2`
+   (Mitidieri–Pohozaev 2001) then yields the pathwise Volterra test identity
+   Eq. (12) in terms of the raw resolvent weight `W₂(s)` `Q_hat_M`-a.s.
+   (The deterministic Gamma/Beta evaluation of `W₂(s)` and `σ₀ ∫_0^T W₂(s) ds`
+   is proved unconditionally in Layer 1.)
 3. **Step 3.3 (`doleans_dade_supermartingale_bound`)**:
    Fatou's lemma applied to the stopped Doléans–Dade exponential of `-λ M_t`
    yields `E_{Q_hat_M}[exp(-λ M_T - (1/2) λ^2 ⟨M⟩_T)] ≤ 1` (Eq. 15).
@@ -663,6 +669,7 @@ structure VolterraMartingaleInterface (p : ModelParams) where
   /-- Asset price expectation `E_Q[S_T]` and initial price `S_0`. -/
   E_S_T : ℝ
   S₀ : ℝ
+  hS₀_pos : 0 < S₀
   /-- Supermartingale property of the non-negative local martingale `S`: `E_Q[S_T] ≤ S_0`. -/
   supermartingale_le : E_S_T ≤ S₀
   /--
@@ -818,8 +825,9 @@ end Layer3MainTheorem
 
 section Theorem3GeneralKernels
 
-/-- Admissible parameters for Theorem 3 (arbitrary kernel with non-negative finite
-    first-kind resolvent measure `L` on `[0, T]`).
+/-- Admissible parameters for Theorem 3: an arbitrary `L²([0, T])` kernel `K` admitting
+    a finite non-negative first-kind resolvent measure `L` on `[0, T]` with
+    `(K * L)(t) = 1` for a.e. `t ∈ (0, T]`.
     As in `ModelParams`, `0 ≤ θ` and unconstrained `ε : ℝ` are permitted because the argument
     uses only `0 ≤ κ₁ * θ` and `ϑ = √(β^2 + ε^2) ≥ β > 0`, strictly covering `θ > 0, ε ≥ 0`. -/
 structure GeneralKernelParams where
@@ -839,9 +847,12 @@ structure GeneralKernelParams where
   hβ_gt_κ₂ : κ₂ < β
   hT_pos : 0 < T
   hL_fin : L (Icc 0 T) ≠ ⊤
-  /-- `(K * L)(t) = 1` a.e. on `(0, T]` guarantees a point `t ∈ (0, T / 2]` where
-      `∫ r in Icc 0 t, K (t - r) ∂L = 1` (hence `L [0, T/2] > 0`). -/
-  hKL_pos : ∃ t ∈ Ioo 0 (T / 2), (∫ r in Icc 0 t, K (t - r) ∂L) = 1
+  /-- The kernel `K` lies in `L²([0, T])` (Theorem 3 hypothesis). -/
+  hK_memLp : MemLp K 2 (volume.restrict (Icc 0 T))
+  /-- The resolvent identity `(K * L)(t) = 1` holds for a.e. `t ∈ (0, T]`
+      (Theorem 3 hypothesis). -/
+  hKL_ae : ∀ᵐ t ∂(volume.restrict (Ioc 0 T)),
+    (∫ r in Icc 0 t, K (t - r) ∂L) = 1
 
 namespace GeneralKernelParams
 
@@ -871,6 +882,30 @@ lemma c₀_nonneg (g : GeneralKernelParams) : 0 ≤ g.c₀ :=
 lemma lam_pos (g : GeneralKernelParams) : 0 < g.lam := by
   unfold lam
   exact div_pos g.q_pos (mul_pos (sq_pos_of_pos g.ϑ_pos) (sq_pos_of_pos g.hT_pos))
+
+/-- From `(K * L)(t) = 1` a.e. on `(0, T]`, there exists a point `t ∈ (0, T / 2)` where
+    `∫ r in Icc 0 t, K (t - r) ∂L = 1` (hence `L [0, T/2] > 0`). -/
+lemma hKL_pos (g : GeneralKernelParams) :
+    ∃ t ∈ Ioo 0 (g.T / 2), (∫ r in Icc 0 t, g.K (t - r) ∂g.L) = 1 := by
+  set s : Set ℝ := Ioo 0 (g.T / 2)
+  have hs_sub : s ⊆ Ioc 0 g.T := by
+    intro t ht
+    exact ⟨ht.1, by linarith [ht.2, g.hT_pos]⟩
+  have hae : ∀ᵐ t ∂(volume.restrict s), (∫ r in Icc 0 t, g.K (t - r) ∂g.L) = 1 :=
+    ae_restrict_of_ae_restrict_of_subset hs_sub g.hKL_ae
+  have hpos : 0 < volume s := by
+    rw [Real.volume_Ioo]
+    exact ENNReal.ofReal_pos.mpr (by linarith [g.hT_pos])
+  by_contra h
+  push Not at h
+  have hnull :
+      volume.restrict s {t | ¬ (∫ r in Icc 0 t, g.K (t - r) ∂g.L) = 1} = 0 :=
+    ae_iff.mp hae
+  have hzero : volume s = 0 := by
+    have hsub : s ⊆ {t | ¬ (∫ r in Icc 0 t, g.K (t - r) ∂g.L) = 1} :=
+      fun t ht => h t ht
+    simpa using measure_mono_null hsub hnull
+  exact (ne_of_gt hpos) hzero
 
 /-- Induced quadratic kernel weight `W₂(s) = 2 ∫_{[0, T - s]} (T - s - r) L(dr)` (Eq. 25). -/
 def W₂ (g : GeneralKernelParams) (s : ℝ) : ℝ :=
@@ -1370,6 +1405,7 @@ structure GeneralVolterraMartingaleInterface (g : GeneralKernelParams) where
   Ω : Type*
   E_S_T : ℝ
   S₀ : ℝ
+  hS₀_pos : 0 < S₀
   supermartingale_le : E_S_T ≤ S₀
   tilted_system :
     E_S_T = S₀ →
@@ -1493,6 +1529,7 @@ noncomputable example (p : ModelParams) : VolterraMartingaleInterface p where
   Ω := Unit
   E_S_T := 0
   S₀ := 1
+  hS₀_pos := by norm_num
   supermartingale_le := by norm_num
   tilted_system hEq := False.elim (by norm_num at hEq)
 
@@ -1500,6 +1537,7 @@ noncomputable example (g : GeneralKernelParams) : GeneralVolterraMartingaleInter
   Ω := Unit
   E_S_T := 0
   S₀ := 1
+  hS₀_pos := by norm_num
   supermartingale_le := by norm_num
   tilted_system hEq := False.elim (by norm_num at hEq)
 
