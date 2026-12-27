@@ -71,7 +71,7 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
   - Instantiates both interfaces in the strict-local-martingale regime (`E_S_T = 0 < 1 = S₀`) and explicitly verifies that all four inner stochastic requirements of `tilted_system` hold simultaneously without contradiction when either `σ₀ = c₀ = 0` or `q = 0` (`β = κ₂`), confirming contradictions cannot arise from vacuous field incompatibilities.
   - `#print axioms` confirms `conjecture_4_5`, `general_kernel_theorem_3`, `GeneralKernelParams.I₀_pos`, and `GeneralKernelParams.tail_le` depend solely on `[propext, Classical.choice, Quot.sound]`.
 
-### MathFinLib stochastic-calculus bridge (`RoughLogSVStochastic.lean`)
+### MathFinLib stochastic-calculus bridge (`RoughLogSVStochastic.lean` and companion modules)
 
 [MathFinLib](https://github.com/formal-applied-math/mathfinlib) is pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0` (Lean `v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, the same Mathlib revision as this project). Its build pulls `MathFinLib`, `BrownianMotion`, `LeanArchitect`, `subverso`, and `checkdecls`; the first build compiles these dependencies.
 
@@ -86,7 +86,14 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
 - `step1_constant_drift_tilt`: for constant `M`, `exp(M B_T − ½M² T)·Q` is a probability measure and `B_t − M·min(t,T)` is a Brownian motion under it (the quadratic-step Cameron–Martin tilt).
 - `step2_test_function_differential` and `step2_test_function_ibp`: MathFinLib Itô-formula/IBP for the test function `φ(t) = (T − t)²`: `d((T−t)²Z_t) = (T−t)²dZ_t − 2(T−t)Z_t dt`, hence `∫₀ᵀ φ dZ = 2∫₀ᵀ (T−u)Z_u du` for `Z₀ = 0`.
 
-**Not yet formalized in Lean** (so the paper-level `VolterraMartingaleInterface` is not yet replaced by an unconditional theorem): the multi-driver share-measure tilt for `W^{(0)}` and `W^{(1)}` simultaneously, the invariance of the Volterra integral equation under that change of measure, the stopped first-kind resolvent inversion (ALP Lemma 2.1 + stochastic Fubini with finite measure `L`) and the deterministic Fubini reduction of `2∫₀ᵀ (T−u)Z_u du` to the `W₂`-weighted `σ`-integral, and the assembly of `tilted_system` from a concrete MathFinLib Volterra model (including existence/non-negativity for the quadratic drift, which is outside MathFinLib's globally Lipschitz `IsLipschitzCoeff` existence theorem).
+The companion modules formalize the remaining analytic bridges:
+
+- **`RoughLogSVGirsanov.lean`**: `step1_multi_driver_share_measure_tilt` (two-driver share-measure tilt: `(B⁰ − ∫σ, B¹)` is a Brownian family under the density measure) and `step1_multi_driver_linear_combination` (unit linear combinations with drift `−a∫σ`).
+- **`RoughLogSVInvariance.lean`**: `localItoMod_ae_eq_of_absolutelyContinuous`, `isVolterraSolution_of_localItoMod_ae_eq`, and `isVolterraSolution_of_absolutelyContinuous_sameDriver_of_continuous` (Volterra-solution invariance under equivalent measures and continuous/bounded coefficients).
+- **`RoughLogSVResolvent.lean`**: `intervalIntegral_triangle_swap`, `resolvent_beta_integral_eq`, `deterministic_resolvent_weight_identity`, and `ModelParams.resolvent_weight_identity` (Step 2 deterministic Fubini reduction to the `W₂` weight).
+- **`RoughLogSVAssembly.lean`**: horizon conversion `p.T ↔ horizon p : ℝ≥0`, `timeMeasure ↔ intervalIntegral`, and the `W₂`/`leadingTerm` bridges.
+
+**Remaining formalization gaps** are tracked explicitly: the stopped first-kind resolvent inversion `(L * (σ − σ₀))_t = Z_t` (ALP Lemma 2.1 plus stochastic Fubini with finite measure `L`), construction of the concrete stochastic Volterra model and its coefficient/state hypotheses, and final assembly of the quadratic-drift contradiction from those components.
 
 ### Building & Regenerating Figures Locally
 
@@ -110,6 +117,12 @@ python scripts/generate_figures.py
 ├── lean-toolchain
 ├── RoughLogSVConjecture45.lean
 ├── RoughLogSVStochastic.lean
+├── RoughLogSVGirsanov.lean
+├── RoughLogSVInvariance.lean
+├── RoughLogSVResolvent.lean
+├── RoughLogSVAssembly.lean
+├── RoughLogSVStep2.lean
+├── RoughLogSVModel.lean
 ├── scripts/
 │   └── generate_figures.py
 └── paper/

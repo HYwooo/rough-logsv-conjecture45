@@ -1,6 +1,6 @@
 name = "RoughLogSVConjecture45"
 version = "0.1.0"
-defaultTargets = ["RoughLogSVConjecture45", "RoughLogSVStochastic", "RoughLogSVInvariance", "RoughLogSVAssembly", "RoughLogSVGirsanov", "RoughLogSVResolvent"]
+defaultTargets = ["RoughLogSVConjecture45", "RoughLogSVStochastic", "RoughLogSVInvariance", "RoughLogSVAssembly", "RoughLogSVGirsanov", "RoughLogSVResolvent", "RoughLogSVStep2", "RoughLogSVModel"]
 
 [[require]]
 name = "mathlib"
@@ -29,3 +29,9 @@ name = "RoughLogSVGirsanov"
 
 [[lean_lib]]
 name = "RoughLogSVResolvent"
+
+[[lean_lib]]
+name = "RoughLogSVStep2"
+
+[[lean_lib]]
+name = "RoughLogSVModel"
