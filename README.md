@@ -57,7 +57,7 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
 
 ## Lean 4 Formalization & Verification Scope
 
-[`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) is built against Lean `v4.36.0` + Mathlib `v4.36.0` with a transparent 3-layer separation (zero `sorry`). **Scope note:** Mathlib4 does not yet cover continuous-time stochastic calculus (Volterra Girsanov tilts, stopped Volterra resolvent inversion via Abi Jaber–Larsson–Pulido 2019 Lemma 2.1 plus deterministic Fubini, Itô integration by parts, and Doléans–Dade supermartingales), so those continuous-time stochastic steps are explicitly isolated as **Layer 2** structure assumptions rather than proved in Lean; what Lean 4 mechanically verifies are **all deterministic real-analysis / measure-theoretic bounds (Layer 1)** and **the end-to-end conditional contradiction arguments (Layer 3)** deriving `E_Q[S_T] < S_0` from Layer 1 + Layer 2. The paper's model assumes $`S_0 > 0`$ throughout (the initial forward price divided out in $`S_T/S_0`$); in the Lean development both `VolterraMartingaleInterface` and `GeneralVolterraMartingaleInterface` carry `S₀ : ℝ` together with `hS₀_pos : 0 < S₀`, instantiated as `S₀ = 1` in the non-vacuity checks:
+[`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and its companion modules are built against Lean `v4.36.0`, Mathlib `v4.36.0`, and MathFinLib pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0`. The deterministic Layer 1 bounds and Layer 3 contradiction are machine-verified without `sorry`. The continuous-time stochastic layer is no longer left as a black-box existential: `RoughLogSVStochastic.lean`, `RoughLogSVGirsanov.lean`, `RoughLogSVInvariance.lean`, `RoughLogSVResolvent.lean`, `RoughLogSVStep2.lean`, and `RoughLogSVItoShift.lean` formalize Itô integration by parts, the Doléans–Dade Fatou bound, multi-driver Girsanov tilts, measure-change invariance for locally bounded Volterra integrands, the fractional Beta/resolvent identities, the deterministic fractional resolvent inversion, and the classical `K = 1` stochastic inversion. `RoughLogSVModel.lean` defines the paper's concrete stochastic Volterra model (`RoughVolterraModel`) and proves the model-level theorem `conjecture_4_5_model` conditional on three explicitly listed bridge inputs in `RoughVolterraBridge` (`shareIto`, `constIto`, `resolventZ`); at `H = 1/2`, `RoughLogSVClassical.lean` discharges the bridge and proves `conjecture_4_5_classical` without a bridge parameter. The paper's model assumes $`S_0 > 0`$ throughout (the initial forward price divided out in $`S_T/S_0`$); in the Lean development both `VolterraMartingaleInterface` and `GeneralVolterraMartingaleInterface` carry `S₀ : ℝ` together with `hS₀_pos : 0 < S₀`, instantiated as `S₀ = 1` in the non-vacuity checks:
 
 - **Sections 1–3 (`conjecture_4_5`, Fractional & Classical $`H \in (0, 1/2]`$):**
   - *Layer 1 (Pure Real Analysis & Integral Estimates):* `resolvent_test_weight_eq`, `constant_test_weight_integral_eq`, `quadratic_variation_domination`, `main_interval_integrand_nonneg`, `endpoint_layer_pointwise_lower_bound`, `boundary_layer_integral_eq`, `split_integral_lower_bound`, `classical_endpoint_specialization`, and `exists_large_M_contradiction_margin`.
@@ -92,8 +92,10 @@ The companion modules formalize the remaining analytic bridges:
 - **`RoughLogSVInvariance.lean`**: `localItoMod_ae_eq_of_absolutelyContinuous`, `isVolterraSolution_of_localItoMod_ae_eq`, and `isVolterraSolution_of_absolutelyContinuous_sameDriver_of_continuous` (Volterra-solution invariance under equivalent measures and continuous/bounded coefficients).
 - **`RoughLogSVResolvent.lean`**: `intervalIntegral_triangle_swap`, `resolvent_beta_integral_eq`, `deterministic_resolvent_weight_identity`, and `ModelParams.resolvent_weight_identity` (Step 2 deterministic Fubini reduction to the `W₂` weight).
 - **`RoughLogSVAssembly.lean`**: horizon conversion `p.T ↔ horizon p : ℝ≥0`, `timeMeasure ↔ intervalIntegral`, and the `W₂`/`leadingTerm` bridges.
+- **`RoughLogSVItoShift.lean`**: local-Itô drift-shift identities `localItoMod_eq_add_of_integralOperator`, `localItoMod_sub_driftPath`, and the model specializations `shareIto_of_locallyBounded`, `constIto_of_locallyBounded`.
+- **`RoughLogSVClassical.lean`**: discharges `RoughVolterraBridge` at `H = 1/2` (`classicalBridge`) and proves `conjecture_4_5_classical` with no bridge parameter.
 
-**Remaining formalization gaps** are tracked explicitly: the stopped first-kind resolvent inversion `(L * (σ − σ₀))_t = Z_t` (ALP Lemma 2.1 plus stochastic Fubini with finite measure `L`), construction of the concrete stochastic Volterra model and its coefficient/state hypotheses, and final assembly of the quadratic-drift contradiction from those components.
+**Remaining formalization gaps** are tracked explicitly: the stopped first-kind resolvent inversion `(L * (σ − σ₀))_t = Z_t` for singular fractional kernels (ALP Lemma 2.1 plus stochastic Fubini with finite measure `L`), the singular-kernel local-boundedness/truncation step for `shareIto`/`constIto`, and the passage from a general `H < 1/2` Volterra solution to the bridge-free case.
 
 ### Building & Regenerating Figures Locally
 
@@ -123,6 +125,8 @@ python scripts/generate_figures.py
 ├── RoughLogSVAssembly.lean
 ├── RoughLogSVStep2.lean
 ├── RoughLogSVModel.lean
+├── RoughLogSVItoShift.lean
+├── RoughLogSVClassical.lean
 ├── scripts/
 │   └── generate_figures.py
 └── paper/
