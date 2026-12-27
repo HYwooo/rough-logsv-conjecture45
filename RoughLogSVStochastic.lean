@@ -10,6 +10,9 @@ import MathFinLib.Probability.Martingales.Semimartingale.LeftPointSums
 import MathFinLib.Probability.Brownian.Ito.Filtered.ItoMoments
 import MathFinLib.Probability.Brownian.Ito.Filtered.LocalItoIntegral
 import MathFinLib.Probability.Brownian.Ito.AdaptedDrift
+import MathFinLib.Probability.Brownian.Girsanov.GirsanovFiltered
+import MathFinLib.Probability.Brownian.Girsanov.ConstantDensity
+import MathFinLib.Probability.Brownian.Girsanov.GirsanovConstantTheta
 
 /-!
 # Stochastic-calculus layer for Conjecture 4.5 (MathFinLib bridge)
@@ -313,5 +316,197 @@ theorem step1_brownian_integral_exponential_le_one {Ω : Type*} [mΩ : Measurabl
         (1 / 2) * ∫ s in Ioc 0 T, (σ s ω) ^ 2 ∂timeMeasure) ∂μ
         = ∫ ω, Real.exp (M T ω - A T ω / 2) ∂μ := integral_congr_ae hfun
     _ ≤ 1 := hbound.2
+
+/-- **Paper Step 1 (constant-drift Cameron–Martin tilt, Eq. (6) and following).** For a
+continuous Brownian motion `B` and a deterministic constant `M`, the measure
+`Q_M = exp(M B_T − ½ M² T) · Q` is a probability measure equivalent to `Q`, and
+`B_t − M t` (stopped after `T`) is a Brownian motion under `Q_M`. -/
+theorem step1_constant_drift_tilt {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration ℝ≥0 mΩ} {B : ℝ≥0 → Ω → ℝ}
+    (hB : IsFilteredPreBrownian B ℱ μ) (M : ℝ) (T : ℝ≥0) :
+    let Q_M : Measure Ω :=
+      μ.withDensity fun ω => ENNReal.ofReal (Real.exp (M * B T ω - M ^ 2 * (T : ℝ) / 2))
+    IsProbabilityMeasure Q_M ∧
+      IsFilteredPreBrownian (fun t ω => B t ω - M * (min t T : ℝ)) ℱ Q_M := by
+  intro Q_M
+  let θ : ℝ≥0 → Ω → ℝ := fun _ _ => -M
+  have hpred : IsStronglyPredictable ℱ θ := isStronglyPredictable_const (-M)
+  have hbdd : ∀ t ω, |θ t ω| ≤ |-M| := fun t ω => le_rfl
+  have hQ : IsProbabilityMeasure Q_M := by
+    have hprob := girsanovMeasure_isProbabilityMeasure (X := B) (P := μ) (𝓕 := ℱ) (-M) T
+    have hfun : (fun ω => ENNReal.ofReal (Real.exp (M * B T ω - M ^ 2 * (T : ℝ) / 2)))
+        = fun ω => ENNReal.ofReal
+            (Real.exp (-(-M) * B T ω - (-M) ^ 2 * (T : ℝ) / 2)) := by
+      funext ω
+      congr 1
+      ring_nf
+    have hEq : Q_M = μ.withDensity (fun ω => ENNReal.ofReal
+        (Real.exp (-(-M) * B T ω - (-M) ^ 2 * (T : ℝ) / 2))) := by
+      simp only [Q_M]
+      rw [hfun]
+    rw [hEq]
+    exact hprob
+  have hBF := Btheta_isFilteredPreBrownian_predictable_of_bdd hB hpred hbdd T
+  have hZ : (fun ω => ENNReal.ofReal (ZTpred hB T hpred hbdd ω))
+      =ᵐ[μ] fun ω => ENNReal.ofReal (Real.exp (M * B T ω - M ^ 2 * (T : ℝ) / 2)) := by
+    filter_upwards [ZTpred_const_ae_eq hB (-M) T] with ω hω
+    rw [hω]
+    congr 1
+    ring_nf
+  have hQeq : (μ.withDensity fun ω => ENNReal.ofReal (ZTpred hB T hpred hbdd ω)) = Q_M := by
+    simpa [Q_M] using withDensity_congr_ae hZ
+  rw [hQeq] at hBF
+  have hproc : BthetaPred B θ T = fun t ω => B t ω - M * (min t T : ℝ) := by
+    funext t ω
+    simp only [BthetaPred, θ, driftPath_const]
+    push_cast
+    ring
+  refine ⟨hQ, ?_⟩
+  simpa [hproc] using hBF
+
+/-- **Paper Step 1 (share-measure tilt under `E[S_T] = S_0`).** Let `B` be a continuous Brownian
+motion, `I` an integral operator for `B`, and `σ` a continuous adapted pathwise square-integrable
+integrand. If the price exponential `S_T / S_0 = exp(∫₀ᵀ σ dB − ½∫₀ᵀ σ² ds)` has expectation `1`,
+then the measure `Q_hat = (S_T / S_0) · P` is a probability measure and
+`B_t − ∫₀^{t∧T} σ_s ds` is a `Q_hat`-Brownian motion. This is the Girsanov step applied to the
+true-martingale density. -/
+theorem step1_share_measure_tilt {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration ℝ≥0 mΩ} [ℱ.IsComplete μ] [ℱ.IsRightContinuous]
+    {B : ℝ≥0 → Ω → ℝ} {T : ℝ≥0}
+    {I : (ℝ≥0 × Ω → ℝ) → ℝ≥0 → Ω → ℝ}
+    {σ : ℝ≥0 → Ω → ℝ}
+    (hB : IsFilteredPreBrownian B ℱ μ) (hBc : ∀ ω, Continuous fun t => B t ω)
+    (hI : IsIntegralOperator ℱ μ B I)
+    (hσad : StronglyAdapted ℱ σ) (hσc : ∀ ω, Continuous fun t => σ t ω)
+    (hσ : PathwiseSquareIntegrable ℱ T σ)
+    (hmean : (∫ ω, Real.exp (localItoMod hB hσ T ω -
+        (1 / 2) * ∫ s in Ioc 0 T, (σ s ω) ^ 2 ∂timeMeasure) ∂μ) = 1) :
+    let Q_hat : Measure Ω := μ.withDensity fun ω => ENNReal.ofReal
+      (Real.exp (localItoMod hB hσ T ω -
+        (1 / 2) * ∫ s in Ioc 0 T, (σ s ω) ^ 2 ∂timeMeasure))
+    IsProbabilityMeasure Q_hat ∧
+      IsFilteredPreBrownian
+        (fun t ω => B t ω - ∫ s in Ioc 0 (min t T), σ s ω ∂timeMeasure) ℱ Q_hat := by
+  intro Q_hat
+  have hloc : IsLocallyBounded ℱ μ (Function.uncurry σ) :=
+    isLocallyBounded_of_continuous hσad hσc
+  have hθad : StronglyAdapted ℱ (fun s ω => -σ s ω) := fun t => (hσad t).neg
+  have hθc : ∀ ω, Continuous fun t => -σ t ω := fun ω => (hσc ω).neg
+  have hneg : ∀ᵐ ω ∂μ, ∀ t,
+      I (Function.uncurry (fun s ω => -σ s ω)) t ω =
+        -I (Function.uncurry σ) t ω := by
+    have hnegfun : Function.uncurry (fun s (ω : Ω) => -σ s ω)
+        = (-1 : ℝ) • Function.uncurry σ := by
+      funext z
+      simp [Function.uncurry, Pi.smul_apply]
+    simpa [hnegfun] using hI.neg_ae_eq hσ.predictable hloc
+  have hloc_eq := hI.localItoMod_ae_eq hB hBc hloc hσ
+  have hdens : (fun ω => contDoleansExp
+        (I (Function.uncurry (fun s ω => -σ s ω)) T) (fun s ω => -σ s ω) T ω)
+      =ᵐ[μ] fun ω => Real.exp (localItoMod hB hσ T ω -
+        (1 / 2) * ∫ s in Ioc 0 T, (σ s ω) ^ 2 ∂timeMeasure) := by
+    filter_upwards [hneg, hloc_eq] with ω hnegω hlocω
+    have hT := hlocω T le_rfl
+    have hsq : ∫ s in Ioc 0 T, (-σ s ω) ^ 2 ∂timeMeasure
+        = ∫ s in Ioc 0 T, (σ s ω) ^ 2 ∂timeMeasure := by
+      apply integral_congr_ae
+      filter_upwards with s
+      ring
+    simp only [contDoleansExp]
+    rw [hnegω T, hT, hsq]
+    congr 1
+    ring
+  have hmean' : 1 ≤ ∫ ω, contDoleansExp
+      (I (Function.uncurry (fun s ω => -σ s ω)) T) (fun s ω => -σ s ω) T ω ∂μ := by
+    rw [integral_congr_ae hdens, hmean]
+  have hG := girsanov_continuous_density hB hBc hI hθad hθc hmean'
+  have hQeq : (μ.withDensity fun ω => ENNReal.ofReal
+      (contDoleansExp (I (Function.uncurry (fun s ω => -σ s ω)) T)
+        (fun s ω => -σ s ω) T ω)) = Q_hat := by
+    simp only [Q_hat]
+    exact withDensity_congr_ae (hdens.mono fun _ h => congrArg ENNReal.ofReal h)
+  have hproc : (fun t ω => B t ω +
+        ∫ s in Ioc 0 (min t T), (fun s ω => -σ s ω) s ω ∂timeMeasure)
+      = fun t ω => B t ω - ∫ s in Ioc 0 (min t T), σ s ω ∂timeMeasure := by
+    funext t ω
+    simp [integral_neg, sub_eq_add_neg]
+  rw [hQeq] at hG
+  refine ⟨hG.1, ?_⟩
+  simpa [hproc] using hG.2
+
+/-- **Paper Step 2 (Itô integration by parts, differential form).** For a continuous semimartingale
+`Z` with differential `dZ = a dt + ∑ σ dB` on `[0, T]`, the product `(T - t)^2 Z_t` has
+differential `(T-t)^2 a dt + (T-t)^2 σ dB − 2(T-t) Z_t dt`. This is the Itô formula for the
+quadratic test function `φ(t) = (T - t)^2` of Step 2. -/
+theorem step2_test_function_differential {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J]
+    {B : J → ℝ≥0 → Ω → ℝ} {hB : IsBrownianFamily B ℱ μ}
+    (hBc : ∀ j ω, Continuous fun t => B j t ω)
+    (h0 : nullsAlg mΩ μ ≤ ℱ 0)
+    {Z a : ℝ≥0 → Ω → ℝ} {σ : J → ℝ≥0 → Ω → ℝ} {T : ℝ≥0}
+    (hZ : HasItoDifferential hB T Z a σ) :
+    HasItoDifferential hB T
+      (fun t ω => ((T : ℝ) - (t : ℝ)) ^ 2 * Z t ω)
+      (fun s ω => -2 * ((T : ℝ) - (s : ℝ)) * Z s ω +
+        ((T : ℝ) - (s : ℝ)) ^ 2 * a s ω)
+      (fun j s ω => ((T : ℝ) - (s : ℝ)) ^ 2 * σ j s ω) := by
+  classical
+  have hder_t : ∀ t x : ℝ,
+      HasDerivAt (fun s : ℝ => ((T : ℝ) - s) ^ 2 * x) (-2 * ((T : ℝ) - t) * x) t := by
+    intro t x
+    have h1 : HasDerivAt (fun s : ℝ => (T : ℝ) - s) (-1) t := by
+      simpa using (hasDerivAt_id t).const_sub (T : ℝ)
+    have h2 := (h1.pow 2).mul_const x
+    convert h2 using 1
+    ring
+  have hder_x : ∀ t x : ℝ,
+      HasDerivAt (fun u : ℝ => ((T : ℝ) - t) ^ 2 * u) (((T : ℝ) - t) ^ 2) x := by
+    intro t x
+    simpa using (hasDerivAt_id x).const_mul (((T : ℝ) - t) ^ 2)
+  have hder_xx : ∀ t x : ℝ,
+      HasDerivAt (fun _ : ℝ => ((T : ℝ) - t) ^ 2) 0 x := by
+    intro t x
+    simpa using hasDerivAt_const x (((T : ℝ) - t) ^ 2)
+  have hfc : Continuous fun p : ℝ × ℝ => ((T : ℝ) - p.1) ^ 2 * p.2 := by fun_prop
+  have hftc : Continuous fun p : ℝ × ℝ => -2 * ((T : ℝ) - p.1) * p.2 := by fun_prop
+  have hfxc : Continuous fun p : ℝ × ℝ => ((T : ℝ) - p.1) ^ 2 := by fun_prop
+  have hfxxc : Continuous fun p : ℝ × ℝ => (0 : ℝ) := continuous_const
+  have h := HasItoDifferential.comp_time hBc h0 hZ
+    (f := fun t x => ((T : ℝ) - t) ^ 2 * x)
+    (f_t := fun t x => -2 * ((T : ℝ) - t) * x)
+    (f_x := fun t x => ((T : ℝ) - t) ^ 2)
+    (f_xx := fun _ _ => 0)
+    hder_t hder_x hder_xx hfc hftc hfxc hfxxc
+  simpa using h
+
+/-- **Paper Step 2 (Itô integration by parts, endpoint form).** With `φ(t) = (T-t)^2`, `Z_0 = 0`
+and `φ(T) = 0`, the stochastic integral `∫₀ᵀ φ dZ` equals `2∫₀ᵀ (T-u) Z_u du`; written in terms of
+the drift and noise coefficients:
+`∫₀ᵀ [(T-u)^2 a_u − 2(T-u) Z_u] du + ∑ⱼ ∫₀ᵀ (T-u)^2 σⱼ,u dBʲ = 0`. -/
+theorem step2_test_function_ibp {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J]
+    {B : J → ℝ≥0 → Ω → ℝ} {hB : IsBrownianFamily B ℱ μ}
+    (hBc : ∀ j ω, Continuous fun t => B j t ω)
+    (h0 : nullsAlg mΩ μ ≤ ℱ 0)
+    {Z a : ℝ≥0 → Ω → ℝ} {σ : J → ℝ≥0 → Ω → ℝ} {T : ℝ≥0}
+    (hZ : HasItoDifferential hB T Z a σ)
+    (hZ0 : ∀ᵐ ω ∂μ, Z 0 ω = 0)
+    (hσφ : ∀ j, PathwiseSquareIntegrable ℱ T
+      (fun s ω => ((T : ℝ) - (s : ℝ)) ^ 2 * σ j s ω)) :
+    ∀ᵐ ω ∂μ,
+      driftPath (fun s ω => -2 * ((T : ℝ) - (s : ℝ)) * Z s ω +
+        ((T : ℝ) - (s : ℝ)) ^ 2 * a s ω) T ω +
+        ∑ j, localItoMod (hB.filtered j) (hσφ j) T ω = 0 := by
+  have hX := step2_test_function_differential hBc h0 hZ
+  have hXae := HasItoDifferential.ae_forall_eq hBc hX hσφ
+    (fun j => ae_of_all _ fun _ => ae_of_all _ fun _ => rfl)
+  filter_upwards [hXae, hZ0] with ω hω hZ0ω
+  have hT := hω T le_rfl
+  simp at hT
+  simpa [hZ0ω] using hT.symm
 
 end RoughLogSVStochastic
