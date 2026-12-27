@@ -71,6 +71,20 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
   - Instantiates both interfaces in the strict-local-martingale regime (`E_S_T = 0 < 1 = S₀`) and explicitly verifies that all four inner stochastic requirements of `tilted_system` hold simultaneously without contradiction when either `σ₀ = c₀ = 0` or `q = 0` (`β = κ₂`), confirming contradictions cannot arise from vacuous field incompatibilities.
   - `#print axioms` confirms `conjecture_4_5`, `general_kernel_theorem_3`, `GeneralKernelParams.I₀_pos`, and `GeneralKernelParams.tail_le` depend solely on `[propext, Classical.choice, Quot.sound]`.
 
+### MathFinLib stochastic-calculus bridge (`RoughLogSVStochastic.lean`)
+
+[MathFinLib](https://github.com/formal-applied-math/mathfinlib) is pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0` (Lean `v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, the same Mathlib revision as this project). Its build pulls `MathFinLib`, `BrownianMotion`, `LeanArchitect`, `subverso`, and `checkdecls`; the first build compiles these dependencies.
+
+`RoughLogSVStochastic.lean` currently proves the following paper-aligned stochastic-calculus ingredients (all axiom-audited against the same three standard axioms):
+
+- `exists_two_brownian_family`: filtered probability space with two independent continuous Brownian motions (`W^{(0)}, W^{(1)}`).
+- `fractionalKernel_isVolterraKernel`: MathFinLib `IsVolterraKernel` for `t^(H−1/2)/Γ(H+1/2)`, `0 < H ≤ 1/2`.
+- `girsanov_continuous_density`: continuous-density Girsanov theorem with predictability and local boundedness discharged from continuous adaptedness (Step 1 engine).
+- `doleans_dade_supermartingale_bound` and `stochasticExp_integral_le_one`: the Doléans–Dade Fatou bound Eq. (15) and `E[exp(M_T − ⟨M⟩_T/2)] ≤ 1` for a continuous local martingale `M` with bracket `⟨M⟩` (Step 3.3 and Step 1 supermartingale estimate).
+- `step1_brownian_integral_exponential_le_one`: for a continuous pathwise square-integrable integrand `σ`, `E[exp(∫₀ᵀ σ dB − ½∫₀ᵀ σ² ds)] ≤ 1` (the step-1 estimate `E_Q[S_T] ≤ S_0` for `S/S_0 = ℰ(∫σ dW)`).
+
+**Not yet formalized in Lean** (so the paper-level `VolterraMartingaleInterface` is not yet replaced by an unconditional theorem): the multi-driver share-measure tilt for `W^{(0)}` and `W^{(1)}` simultaneously, the invariance of the Volterra integral equation under that change of measure, the stopped first-kind resolvent inversion (ALP Lemma 2.1 + stochastic Fubini with finite measure `L`), and the assembly of `tilted_system` from a concrete MathFinLib Volterra model (including existence/non-negativity for the quadratic drift, which is outside MathFinLib's globally Lipschitz `IsLipschitzCoeff` existence theorem).
+
 ### Building & Regenerating Figures Locally
 
 ```bash
@@ -92,6 +106,7 @@ python scripts/generate_figures.py
 ├── lake-manifest.json
 ├── lean-toolchain
 ├── RoughLogSVConjecture45.lean
+├── RoughLogSVStochastic.lean
 ├── scripts/
 │   └── generate_figures.py
 └── paper/

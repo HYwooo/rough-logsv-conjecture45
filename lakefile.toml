@@ -1,11 +1,19 @@
 name = "RoughLogSVConjecture45"
 version = "0.1.0"
-defaultTargets = ["RoughLogSVConjecture45"]
+defaultTargets = ["RoughLogSVConjecture45", "RoughLogSVStochastic"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.36.0"
 
+[[require]]
+name = "MathFinLib"
+git = "https://github.com/formal-applied-math/mathfinlib"
+rev = "d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0"
+
 [[lean_lib]]
 name = "RoughLogSVConjecture45"
+
+[[lean_lib]]
+name = "RoughLogSVStochastic"
