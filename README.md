@@ -4,6 +4,8 @@
 
 **Authors:** Huayang WU (Individual Researcher) and Wei WANG (University of Macau)  
 
+**中文说明：** [`README_zh.md`](README_zh.md)
+
 **Paper PDF:** [`paper/RoughLogSV_Conjecture45.pdf`](paper/RoughLogSV_Conjecture45.pdf) ([中文版 PDF](paper/RoughLogSV_Conjecture45_zh.pdf))  
 **Typst Source:** [`paper/rough_logsv_conjecture_4_5.typ`](paper/rough_logsv_conjecture_4_5.typ) & [`paper/bibliography.bib`](paper/bibliography.bib)  
 **Lean 4 Scope:** [`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and companion modules (Lean `v4.36.0`, Mathlib `v4.36.0`, MathFinLib `d8ce8e5`, zero `sorry`) formalize the deterministic real-analysis bounds, the stochastic-calculus reduction, and Conjecture 4.5 for the concrete fractional model in both regimes `H < 1/2` and `H = 1/2` (`RoughLogSVSingularFinal.conjecture_4_5_all`), under the model's standing assumption that a continuous non-negative Volterra solution exists. No `RoughVolterraBridge` or auxiliary stochastic-calculus hypothesis remains. The general completely monotone-kernel theorem is stated under the same continuous global non-negative solution assumption and remains conditional on the abstract `GeneralVolterraMartingaleInterface`. The opt-in [`RoughLogSVContinuity`](RoughLogSVContinuity/README.md) target (contributions by Wei Wang) proves the continuous-solution criterion for nonzero completely monotone kernels and an explicit counterexample showing the logarithmic condition is not sufficient.
@@ -144,9 +146,19 @@ lake build RoughLogSVContinuity   # optional continuity-criterion target
 python scripts/generate_figures.py
 ```
 
-## Priority and version history
+## Priority, version history, and the Left to Solve formalization
 
-Initial commit `c7079bf` (27 November 2026) already contained the paper's four main proof steps: the share-measure reduction, the constant-drift Cameron–Martin tilt, the first-kind resolvent with quadratic test function, and the Doléans–Dade supermartingale contradiction. According to the public record, on 25 December 2026 a concurrent, independent formalization was reported on [Left to Solve](https://lefttosolve.com); it uses a different test function and a different exponential estimate and is under review. We have not independently checked that report. Git commit timestamps record repository history and are not a final adjudication of priority.
+Initial commit `c7079bf` (27 November 2026) already contained the paper's four main proof steps: the share-measure reduction, the constant-drift Cameron–Martin tilt, the first-kind resolvent with quadratic test function, and the Doléans–Dade supermartingale contradiction.
+
+The same source conjecture has a separate formalization on Left to Solve, under the problem ID [`finance-rough-volatility-strict-martingale`](https://lefttosolve.com/p/finance-rough-volatility-strict-martingale). The public record shows that a proof by [`@Pampasgras`](https://github.com/Pampasgras) was merged in [PR #369937](https://github.com/lefttosolve2/open-math-agents/pull/369937) on 25 December 2026, and the problem page currently marks the proof as accepted while the formal statement is being verified. This repository has not independently re-checked or recompiled that proof.
+
+The two formalizations target the same mathematical statement for the fractional kernel with `0 < H < 1/2`, but they are not the same Lean proposition:
+
+- The Left to Solve statement uses its own `IsBrownianPair`, `IsItoIntegral`, `IsVolatility`, and `IsPrice` definitions on an arbitrary filtered probability space. It restricts to `0 < H < 1/2` and `ε > 0`; its `main` quantifies over every `T > 0` and concludes `∫⁻ ω, ENNReal.ofReal (S T ω) ∂P < ENNReal.ofReal S₀`.
+- This repository uses `ModelParams` and `RoughVolterraModel` with MathFinLib Brownian families and local Itô integrals. `conjecture_4_5_all` concludes `∫ ω, M.priceDensity ω ∂M.μ < 1` at the fixed horizon `p.T`; it covers `H ≤ 1/2`, leaves the sign of `ε` unrestricted in Lean (the paper assumes `ε ≥ 0`), and adds a separate general completely monotone-kernel theorem.
+- The accepted Left to Solve proof uses a time-averaged Volterra equation, finite Riemann sums, an exponential inequality, and a drift-transfer argument. This repository's proof uses the share-measure tilt, the constant-drift tilt, first-kind resolvents, and a Doléans–Dade estimate.
+
+Consequently, this repository's Lean development cannot be dropped into `proofs/finance-rough-volatility-strict-martingale.lean` as a replacement proof. It has not been submitted to that entry, and the existing accepted proof remains a separate formalization. Git timestamps alone do not settle priority; the verified facts here are the commit history and the public Left to Solve record.
 
 ## Repository Structure
 
@@ -155,6 +167,7 @@ Initial commit `c7079bf` (27 November 2026) already contained the paper's four m
 ├── .github/workflows/lean.yml
 ├── .gitignore
 ├── README.md
+├── README_zh.md
 ├── lakefile.toml
 ├── lake-manifest.json
 ├── lean-toolchain
