@@ -299,7 +299,7 @@ which is in particular implied by the simpler sufficient condition $integral_([0
   $
     W_2(s) = (2 (T - s) + x (T - s)^2) / w, quad I_0(T) = T^2 / w + (x T^3) / (3 w),
   $
-  and for $A_M > x\/w$ the crossing occurs at $delta_M = 2 \/ (w A_M - x)$ with exact tail bound
+  and for $A_M > (x + 2\/T)\/w$ the crossing occurs at $delta_M = 2 \/ (w A_M - x) in (0, T)$ with exact tail bound
   $
     "Tail"(delta_M) = 1 / (2 q w^2) ( 4 delta_M + 2 x delta_M^2 + (x^2 delta_M^3) / 3 ).
   $
@@ -351,7 +351,7 @@ To illustrate the contradiction threshold in @eq:final-bound at short maturity a
     [*$H$*], [*$M$*], [*$delta_M$*], [*LHS*], [*Tail bound*], [*Margin (LHS $-$ Tail)*],
     [$0.10$], [$2.00 times 10^2$], [$3.29 times 10^(-4)$], [$5.32 times 10^(-6)$], [$6.45 times 10^(-7)$], [$+4.67 times 10^(-6)$],
     [$0.25$], [$1.32 times 10^3$], [$1.48 times 10^(-4)$], [$1.24 times 10^(-5)$], [$3.11 times 10^(-6)$], [$+9.30 times 10^(-6)$],
-    [$0.40$], [$1.96 times 10^4$], [$3.50 times 10^(-5)$], [$2.87 times 10^(-5)$], [$1.14 times 10^(-5)$], [$+1.73 times 10^(-5)$],
+    [$0.40$], [$1.96 times 10^4$], [$3.49 times 10^(-5)$], [$2.87 times 10^(-5)$], [$1.14 times 10^(-5)$], [$+1.73 times 10^(-5)$],
     [$0.50$], [$2.67 times 10^5$], [$7.49 times 10^(-6)$], [$5.00 times 10^(-5)$], [$2.50 times 10^(-5)$], [$+2.50 times 10^(-5)$],
   ),
   caption: [Explicit contradiction parameters in @eq:final-bound at $T = 0.01$ years for $sigma_0 = 0.5$, $c_1 = -2.0$, $q = 0.6$, $theta.alt = 1.0$ across $H in (0, 1\/2]$.]

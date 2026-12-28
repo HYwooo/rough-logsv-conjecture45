@@ -1596,6 +1596,54 @@ example (T σ₀ c₀ ϑ A_M : ℝ) (W₂ : ℝ → ℝ) :
 
 end NonVacuityChecks
 
+/-! **Example 2 (single exponential mixture) crossing localization.** For
+`K(t) = w * exp (-x*t)` with `w > 0`, the resolvent weight
+`W₂(T - δ) = (2 δ + x δ²) / w` meets `A_M δ²` at `δ = 2 / (w A_M - x)`.
+The crossing is positive iff `x / w < A_M`; it lies strictly inside `(0, T)`
+iff `(x + 2 / T) / w < A_M`. The former condition alone only gives positivity. -/
+namespace Example2Envelope
+
+lemma exponential_crossing_pos_iff {w x A_M : ℝ} (hw : 0 < w) :
+    0 < 2 / (w * A_M - x) ↔ x / w < A_M := by
+  have h1 : 0 < w * A_M - x ↔ x / w < A_M := by
+    rw [div_lt_iff₀ hw]
+    constructor <;> intro h <;> linarith
+  constructor
+  · intro h
+    by_contra hnot
+    have hden_not : ¬ 0 < w * A_M - x := fun hden => hnot (h1.mp hden)
+    have hden : w * A_M - x ≤ 0 := le_of_not_gt hden_not
+    have : 2 / (w * A_M - x) ≤ 0 :=
+      div_nonpos_of_nonneg_of_nonpos (by norm_num) hden
+    linarith
+  · intro h
+    exact div_pos (by norm_num) ((h1).mpr h)
+
+lemma exponential_crossing_lt_T_iff {T w x A_M : ℝ} (hT : 0 < T) (hw : 0 < w)
+    (hden : 0 < w * A_M - x) :
+    2 / (w * A_M - x) < T ↔ (x + 2 / T) / w < A_M := by
+  constructor
+  · intro h
+    have h2 : 2 < T * (w * A_M - x) := (div_lt_iff₀ hden).mp h
+    have h3 : 2 / T < w * A_M - x := (div_lt_iff₀ hT).mpr (by linarith)
+    have h4 : x + 2 / T < A_M * w := by linarith
+    rwa [div_lt_iff₀ hw]
+  · intro h
+    have h4 : x + 2 / T < A_M * w := (div_lt_iff₀ hw).mp h
+    have h3 : 2 / T < w * A_M - x := by linarith
+    have h2 : 2 < T * (w * A_M - x) := by
+      simpa [mul_comm] using (div_lt_iff₀ hT).mp h3
+    rwa [div_lt_iff₀ hden]
+
+/-- Counterexample showing that `x / w < A_M` does not place the crossing inside `(0, T)`:
+`T = w = 1`, `x = 0`, `A_M = 3 / 2` gives `δ = 4 / 3 > 1`. -/
+example : ∃ (T w x A_M : ℝ), 0 < T ∧ 0 < w ∧ x / w < A_M ∧
+    ¬ (2 / (w * A_M - x) < T) := by
+  refine ⟨1, 1, 0, 3 / 2, by norm_num, by norm_num, by norm_num, ?_⟩
+  norm_num
+
+end Example2Envelope
+
 end RoughLogSVConjecture45
 
 /-! ## Axiom Audit (expected: only `[propext, Classical.choice, Quot.sound]`) -/
