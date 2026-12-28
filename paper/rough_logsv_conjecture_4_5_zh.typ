@@ -315,6 +315,12 @@ $
   设 $K in L^2_"loc"(RR_+)$ 为任意非零完全单调核，并设 @eq:model 存在连续全局非负解 $(S, sigma)$，满足 $S_0 > 0$、$sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$ 及 $beta > kappa_2$。则对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。
 ]
 
+*配套形式化与解假设。* 配套 Lean 4 目标 `RoughLogSVContinuity` 在严格局部鞅参数区研究了推论 4 中的连续解假设。对非零完全单调核 $K in L^2_"loc"$，定义
+$
+  I(K) := integral_1^infinity sqrt(integral_0^(e^(-x^2)) K(s)^2 dif s) dif x.
+$
+在装备连续二维布朗噪声、且初始 $sigma$-代数包含全部零测集的过滤概率空间上，波动率方程存在全局连续适应解当且仅当 $I(K) < infinity$。再加上价格方程、$B(0) = 0$ 与 $S_0 > 0$ 后，整个系统良定当且仅当 $I(K) < infinity$；此时波动率非负、价格为正、解路径唯一，并且 $EE_QQ [S_T] < S_0$。对数条件 $integral_0^h K(s)^2 dif s log(1\/h) -> 0$ 必要但不充分：存在显式完全单调核满足该条件，却仍不存在连续解，即使 $epsilon.alt = 0$；推论 4 因其解假设不成立而不受影响。此外，还存在不满足任何正幂界、且对所有 $q > 2$ 都不属于 $L^q(0, 1)$ 的良定核。该判据只处理连续适应解，不覆盖弱解或时间可积解、$beta <= kappa_2$ 区域，以及一般变号核。
+
 == 金融波动率典型核族的显式验证
 
 以下在粗糙及多因子随机波动率建模常用的三类典型核族上具体展示定理 3 与推论 4。
@@ -442,14 +448,14 @@ $
 
 *数学范围与待解决的问题。* 本文证明了分数阶核以及全体非零完全单调 $L^2$ 核下猜想 4.5 的必要性方向，未证明一般完全单调核的充分性方向。本文也未涉及 $H < 1\/2$ 时 $sigma_t$ 的几乎必然严格正性（#cite(<sepp2026rough>, form: "prose", supplement: [Conjecture 2.3])）以及 $sigma$ 的平稳分布。定理 3 的证明依赖 $L >= 0$ 和 $hat(sigma)_u >= 0$。对于第一类预解核变号的核函数，以及波动率扩散增长严于倾斜二次漂移平方根尺度的模型，需要其他检验函数或局部化方法。
 
-*形式化方面仍存在的缺口。* 在 Lean 4 中，`conjecture_4_5_all` 已对任意 `M : RoughVolterraModel p` 证明，不依赖 `RoughVolterraBridge` 或其他随机分析参数。模型层面仍保留的输入是 Volterra SDE 存在连续非负解这一假设。二次漂移与奇异核下的全局存在性、唯一性和非负性尚未形式化。MathFinLib 的存在性定理覆盖全局 Lipschitz 系数；二次漂移还需要局部 Lipschitz 截断、停时或无爆炸估计以及正性论证。定理 3 和推论 4 在 Lean 中仍以 `GeneralVolterraMartingaleInterface` 为条件；Gripenberg--Londen--Staffans 第一类预解核存在唯一性尚未形式化。推论 2 的充分性部分（包括经典 $H = 1\/2$ 端点）依赖所引文献，没有单独形式化。Lean 的参数结构比论文模型略宽，允许 $theta >= 0$ 且不限制 $epsilon$ 的符号；这些更弱的假设不影响必要性结论。
+*形式化方面仍存在的缺口。* 在 Lean 4 中，`conjecture_4_5_all` 已对任意 `M : RoughVolterraModel p` 证明，不依赖 `RoughVolterraBridge` 或其他随机分析参数。模型层面仍保留的输入是 Volterra SDE 存在连续非负解这一假设。二次漂移与奇异核下的全局存在性、唯一性和非负性尚未形式化。MathFinLib 的存在性定理覆盖全局 Lipschitz 系数；二次漂移还需要局部 Lipschitz 截断、停时或无爆炸估计以及正性论证。根目录目标中的定理 3 和推论 4 仍以 `GeneralVolterraMartingaleInterface` 为条件；Gripenberg--Londen--Staffans 第一类预解核定理尚未形式化。在 `RoughLogSVContinuity` 中，定理 3 和推论 4 由给定的解直接证明，并对递减核形式化第一类预解核的存在性；一般变号预解核的唯一性尚未形式化。连续解判据适用于所述 $theta > 0$、$epsilon.alt >= 0$、$beta > kappa_2$ 参数区，不覆盖弱解或时间可积解。推论 2 的充分性部分（包括经典 $H = 1\/2$ 端点）依赖所引文献，没有单独形式化。Lean 的参数结构比论文模型略宽，允许 $theta >= 0$ 且不限制 $epsilon$ 的符号；这些更弱的假设不影响必要性结论。
 
 *数值算例的适用范围。* 表 2 和表 3 是在所列基准参数下对显式界所做的有限参数计算，数值按三位有效数字舍入。它们用于展示矛盾净余量的符号和量级，不是区间算术证书，也不覆盖全部许可参数范围。
 
 *后续方向。* 后续工作可沿以下四个方向推进。其一，证明二次漂移奇异 Volterra SDE 的全局存在性、唯一性和非负性，并仅由 `ModelParams` 构造 `RoughVolterraModel`。其二，形式化 Gripenberg--Londen--Staffans 预解核定理，并在不依赖抽象接口的情况下实例化一般完全单调核定理。其三，形式化鞅性边界的充分性部分以及定理 1 注记中的零边界延拓。其四，把方法推广到非完全单调核，并用区间算术认证数值基准。
 
-*代码公开与 Lean 4 形式化验证。* 本文的 Typst 源码、绘图脚本与 Lean 4 开发（`RoughLogSVConjecture45.lean` 及配套模块；Lean `v4.36.0`、Mathlib `v4.36.0`、MathFinLib `d8ce8e5`）已公开于 #link("https://github.com/HYwooo/rough-logsv-conjecture45")[github.com/HYwooo/rough-logsv-conjecture45]。确定性实分析、Beta/Gamma 积分和测度论估计（Layer 1）以及端到端反证推导（Layer 3）均已在不使用 `sorry` 的前提下通过编译。随机分析部分建立在 MathFinLib 之上：多驱动 Girsanov 变换、局部有界 Volterra 被积函数在等价测度下的不变性、分数阶 Beta 与第一类预解核恒等式、确定性分数阶预解反演、Itô 分部积分和 Doléans--Dade Fatou 界均在配套模块中证明。`RoughLogSVModel.lean` 给出论文中的随机 Volterra 模型。对奇异情形 `H < 1/2`，`RoughLogSVSingularShift.lean` 证明两种倾斜下的奇异核局部 Itô 比较，`RoughLogSVConvolvedVersion.lean` 构造卷积鞅的联合可测版本，`RoughLogSVSingularConvolution.lean` 证明无界的奇异随机 Fubini 恒等式 `stochasticConvolutionIdentityVersion`，`RoughLogSVSingularResolventVersion.lean` 由此导出 `resolventZ` 字段。`RoughLogSVSingularFinal.lean` 组装完整桥接（`singularBridge`），并证明 `conjecture_4_5_all`，即对所有 `0 < H <= 1/2` 有 `E[S_T]/S_0 < 1`，且不再依赖 `RoughVolterraBridge` 参数；唯一未形式化的模型输入是 Volterra 方程连续非负解的存在性，它和论文一样作为 `RoughVolterraModel` 的假设保留。全部开发文件均无 `sorry`；经 `#print axioms` 审计的主定理只依赖 `[propext, Classical.choice, Quot.sound]`。一般的完全单调核定理仍使用 `RoughLogSVConjecture45.lean` 中的抽象三层接口。
+*代码公开与 Lean 4 形式化验证。* 本文的 Typst 源码、绘图脚本与 Lean 4 开发（`RoughLogSVConjecture45.lean` 及配套模块；Lean `v4.36.0`、Mathlib `v4.36.0`、MathFinLib `d8ce8e5`）已公开于 #link("https://github.com/HYwooo/rough-logsv-conjecture45")[github.com/HYwooo/rough-logsv-conjecture45]。确定性实分析、Beta/Gamma 积分和测度论估计（Layer 1）以及端到端反证推导（Layer 3）均已在不使用 `sorry` 的前提下通过编译。随机分析部分建立在 MathFinLib 之上：多驱动 Girsanov 变换、局部有界 Volterra 被积函数在等价测度下的不变性、分数阶 Beta 与第一类预解核恒等式、确定性分数阶预解反演、Itô 分部积分和 Doléans--Dade Fatou 界均在配套模块中证明。`RoughLogSVModel.lean` 给出论文中的随机 Volterra 模型。对奇异情形 `H < 1/2`，`RoughLogSVSingularShift.lean` 证明两种倾斜下的奇异核局部 Itô 比较，`RoughLogSVConvolvedVersion.lean` 构造卷积鞅的联合可测版本，`RoughLogSVSingularConvolution.lean` 证明无界的奇异随机 Fubini 恒等式 `stochasticConvolutionIdentityVersion`，`RoughLogSVSingularResolventVersion.lean` 由此导出 `resolventZ` 字段。`RoughLogSVSingularFinal.lean` 组装完整桥接（`singularBridge`），并证明 `conjecture_4_5_all`，即对所有 `0 < H <= 1/2` 有 `E[S_T]/S_0 < 1`，且不再依赖 `RoughVolterraBridge` 参数；唯一未形式化的模型输入是 Volterra 方程连续非负解的存在性，它和论文一样作为 `RoughVolterraModel` 的假设保留。全部开发文件均无 `sorry`；经 `#print axioms` 审计的主定理只依赖 `[propext, Classical.choice, Quot.sound]`。配套目标 `RoughLogSVContinuity` 形式化了连续解判据、说明对数条件不充分的显式反例，以及由给定解直接推出定理 3 与推论 4 的证明；其七个主定理均以同一组允许公理完成审计。`RoughLogSVConjecture45.lean` 中的抽象三层接口保留用于一般核函数陈述。
 
-*致谢与人工智能工具使用说明。* 作者使用 Google Gemini 4 Neon #cite(<google2026gemini>)、OpenAI GPT-6.3 Astra #cite(<openai2026gpt63astra>) 和 DeepSeek-V4.1-Flash-1214 #cite(<deepseek2026v41flash>) 辅助证明梳理、Typst 排版及 Lean 4 形式化，在此致谢。
+*致谢与人工智能工具使用说明。* 感谢 Wei Wang 贡献 `RoughLogSVContinuity` 形式化工作。作者使用 Google Gemini 4 Neon #cite(<google2026gemini>)、OpenAI GPT-6.3 Astra #cite(<openai2026gpt63astra>) 和 DeepSeek-V4.1-Flash-1214 #cite(<deepseek2026v41flash>) 辅助证明梳理、Typst 排版及 Lean 4 形式化，在此致谢。
 
 #bibliography("bibliography.bib", title: "参考文献")
