@@ -2,7 +2,7 @@
 
 #set document(
   title: "具有二次漂移的粗糙对数正态随机波动率模型鞅性必要条件猜想的证明",
-  author: ("Huayang WU",),
+  author: ("Huayang WU", "Wei WANG"),
 )
 
 #set page(
@@ -53,7 +53,8 @@
   ]
   #v(0.8em)
   #text(size: 10.5pt)[
-    Huayang WU（`huayang.bryan.wu[at]outlook.com`）
+    Huayang WU（Individual Researcher，`huayang.bryan.wu[at]outlook.com`）\
+    Wei WANG（University of Macau，`weiwanalog[at]gmail.com`）
   ]
   #v(0.4em)
   #text(size: 9.5pt, fill: luma(80))[2026 年 11 月 27 日]

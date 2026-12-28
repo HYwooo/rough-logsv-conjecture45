@@ -4,7 +4,8 @@
 #show: arkheion.with(
   title: "Proof of the Martingale Necessity Conjecture for Rough Log-Normal Stochastic Volatility with Quadratic Drift",
   authors: (
-    (name: "Huayang WU", email: "huayang.bryan.wu[at]outlook.com", affiliation: ""),
+    (name: "Huayang WU", email: "huayang.bryan.wu[at]outlook.com", affiliation: "Individual Researcher"),
+    (name: "Wei WANG", email: "weiwanalog[at]gmail.com", affiliation: "University of Macau"),
   ),
   abstract: [
     We settle Conjecture 4.5 of Sepp and Rakhmonov (2026) on the necessity of the quadratic-damping threshold $kappa_2 >= beta$ for the asset price to be a true martingale in the rough log-normal stochastic volatility model with Riemann--Liouville fractional kernel $K(t) = t^(H-1\/2)\/Gamma(H+1\/2)$. By pairing a quadratic test function $phi(u) = (T-u)^2$ with the first-kind resolvent of $K$, a constant-drift Cameron--Martin tilt, and a Doléans--Dade exponential supermartingale that absorbs the quadratic variation, we prove that $EE_QQ [S_T] < S_0$ for every $T > 0$ whenever $beta > kappa_2$ and $H in (0, 1\/2]$. The proof bypasses the $K(0) = infinity$ obstruction of differential Feller tests, requires no moment, $L log L$, or strict-positivity assumptions on the volatility, and recovers the classical diffusion result at $H = 1\/2$ (Sepp and Rakhmonov, 2023, Theorem 3.7) by the same argument. We also extend the method to a general theorem covering every non-zero completely monotone $L^2$ kernel (including Gamma tempered power-law kernels, finite and infinite exponential mixtures, and shifted power-law kernels) and contrast its scope with differential and Markovian explosion criteria.
