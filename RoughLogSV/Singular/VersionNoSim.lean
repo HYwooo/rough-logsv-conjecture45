@@ -1,20 +1,13 @@
-import RoughLogSVSingularFubini
-import RoughLogSVSingularShift
+import RoughLogSV.Singular.NoSimultaneous
+import RoughLogSV.Singular.Convolution
 
 /-!
-# Singular resolvent inversion without a simultaneous Volterra equation
+# Singular resolvent inversion from a jointly measurable version
 
-`RoughLogSVSingularFubini.resolvent_inversion_ae_forall_of_stochastic_convolution` assumed a
-simultaneous-in-time Volterra equation `∀ᵐ ω, ∀ t ≤ T, ...`, stronger than the per-time equation
-supplied by `IsVolterraSolution.equation` (`∀ t, ∀ᵐ ω, ...`).
-
-Here we derive the resolvent inversion from `IsVolterraSolution` alone, using Fubini in time to
-turn the per-time equation into an almost-everywhere-in-time statement for almost every path.
-Because the singular Volterra stochastic convolution `convolvedMartingale` is only described by
-its values for each time separately in `IsVolterraSolution`, its joint measurability in `(t, ω)` is
-isolated as an explicit hypothesis; the per-time inversion itself is also proved cleanly under a
-timewise equation hypothesis. The final conclusion is upgraded to all times simultaneously using
-the continuity of both sides in `t`.
+This file adapts `RoughLogSVSingularNoSimultaneous` to work with an arbitrary jointly measurable
+version `V` of `convolvedMartingale hSol`, replacing the canonical joint measurability hypothesis
+`hM_meas` and the canonical stochastic-convolution identity by `hVmeas`, `hVeq`, and
+`StochasticConvolutionIdentityVersion hSol V hσ_cont`.
 -/
 
 noncomputable section
@@ -25,95 +18,20 @@ set_option linter.style.haveILetI false
 open MeasureTheory ProbabilityTheory Filter Topology Set
 open scoped NNReal ENNReal
 
-namespace RoughLogSVSingularNoSimultaneous
+namespace RoughLogSVSingularVersionNoSim
 
 open RoughLogSVConjecture45 RoughLogSVAssembly RoughLogSVStochastic RoughLogSVModel
   RoughLogSVModel.RoughVolterraModel RoughLogSVStep2 RoughLogSVSingularFubini
+  RoughLogSVSingularNoSimultaneous RoughLogSVSingularConvolution
 open MathFinLib MathFinLib.FilteredIto MathFinLib.FilteredIto.LocalIto
   MathFinLib.AdaptedDrift
 open MathFinLib.ItoIntegralL2 (timeMeasure timeMeasure_Ioc
   measurePreserving_sub_left_timeMeasure)
 
-/-! ### Joint measurability helpers -/
-
-/-- Joint measurability of a continuous adapted scalar coordinate. -/
-lemma measurable_uncurry_X_coord
-    {Ω : Type*} [mΩ : MeasurableSpace Ω]
-    {ℱ : Filtration ℝ≥0 mΩ} {X : ℝ≥0 → Ω → Unit → ℝ}
-    (hXad : StronglyAdapted ℱ X) (hXc : ∀ ω, Continuous fun t => X t ω) :
-    Measurable (Function.uncurry fun t (ω : Ω) => X t ω ()) := by
-  have hXpred : IsStronglyPredictable ℱ X :=
-    StronglyAdapted.isStronglyPredictable_of_leftContinuous hXad fun ω _ =>
-      (hXc ω).continuousWithinAt
-  have hm : Measurable (Function.uncurry X) :=
-    (hXpred.mono ℱ.predictable_le_prod).measurable
-  have hcomp : Measurable fun p : ℝ≥0 × Ω => (Function.uncurry X p) () :=
-    (measurable_pi_apply ()).comp hm
-  have hEq : (Function.uncurry fun t (ω : Ω) => X t ω ()) =
-      fun p : ℝ≥0 × Ω => (Function.uncurry X p) () := by
-    funext p
-    rfl
-  rw [hEq]
-  exact hcomp
-
-/-- Joint measurability of the Volterra drift parameter `(u,ω) ↦ ∫₀ᵘ K(u-s) b(s,X_s(ω)) ds`.
-The integral is written on the fixed horizon `[0,T]` using an indicator in `s ≤ u`. -/
-lemma measurable_volterraDrift_param
-    {Ω : Type*} [mΩ : MeasurableSpace Ω]
-    {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {α : ℝ}
-    {X : ℝ≥0 → Ω → Unit → ℝ}
-    (hXad : StronglyAdapted ℱ X) (hXc : ∀ ω, Continuous fun t => X t ω)
-    {b : ℝ≥0 → (Unit → ℝ) → Unit → ℝ}
-    (hb_cont : Continuous fun p : ℝ≥0 × (Unit → ℝ) => b p.1 p.2 ()) :
-    Measurable (Function.uncurry fun u (ω : Ω) =>
-      ∫ s in Ioc 0 T,
-        (if s ≤ u then fractionalKernel α (u - s) * b s (X s ω) () else 0)
-        ∂timeMeasure) := by
-  have hXmeas : Measurable (Function.uncurry fun s (ω : Ω) => X s ω ()) :=
-    measurable_uncurry_X_coord hXad hXc
-  let F : (ℝ≥0 × Ω) × ℝ≥0 → ℝ := fun p =>
-    if p.2 ≤ p.1.1 then fractionalKernel α (p.1.1 - p.2) * b p.2 (X p.2 p.1.2) () else 0
-  have hcond : MeasurableSet {p : (ℝ≥0 × Ω) × ℝ≥0 | p.2 ≤ p.1.1} :=
-    measurableSet_le measurable_snd (measurable_fst.comp measurable_fst)
-  have hk : Measurable fun p : (ℝ≥0 × Ω) × ℝ≥0 => fractionalKernel α (p.1.1 - p.2) :=
-    (fractionalKernel_measurable α).comp
-      ((measurable_fst.comp measurable_fst).sub measurable_snd)
-  have hmap : Measurable fun p : (ℝ≥0 × Ω) × ℝ≥0 => (p.2, p.1.2) :=
-    measurable_snd.prodMk (measurable_snd.comp measurable_fst)
-  have hXpred : IsStronglyPredictable ℱ X :=
-    StronglyAdapted.isStronglyPredictable_of_leftContinuous hXad fun ω _ =>
-      (hXc ω).continuousWithinAt
-  have hXvec : Measurable (Function.uncurry X) :=
-    (hXpred.mono ℱ.predictable_le_prod).measurable
-  have hmXvec : Measurable fun p : (ℝ≥0 × Ω) × ℝ≥0 => X p.2 p.1.2 := by
-    have h := hXvec.comp hmap
-    have hfun : (Function.uncurry X) ∘
-        (fun p : (ℝ≥0 × Ω) × ℝ≥0 => (p.2, p.1.2)) =
-        (fun p : (ℝ≥0 × Ω) × ℝ≥0 => X p.2 p.1.2) := by
-      funext (p : (ℝ≥0 × Ω) × ℝ≥0)
-      rfl
-    rw [hfun] at h
-    exact h
-  have hb : Measurable fun p : (ℝ≥0 × Ω) × ℝ≥0 => b p.2 (X p.2 p.1.2) () :=
-    hb_cont.measurable.comp (measurable_snd.prodMk hmXvec)
-  have hF : StronglyMeasurable F :=
-    (Measurable.ite hcond (hk.mul hb) measurable_const).stronglyMeasurable
-  have hint : StronglyMeasurable fun q : ℝ≥0 × Ω =>
-      ∫ s, F (q, s) ∂(timeMeasureT T) :=
-    hF.integral_prod_right' (ν := timeMeasureT T)
-  have hEq : (Function.uncurry fun u (ω : Ω) =>
-      ∫ s in Ioc 0 T,
-        (if s ≤ u then fractionalKernel α (u - s) * b s (X s ω) () else 0) ∂timeMeasure) =
-      fun q : ℝ≥0 × Ω => ∫ s, F (q, s) ∂(timeMeasureT T) := by
-    funext q
-    rw [Function.uncurry_apply_pair, timeMeasureT]
-  rw [hEq]
-  exact hint.measurable
-
 /-- For a fixed horizon `t ≤ T`, the per-time Volterra equation of `hSol` holds for
-`timeMeasure`-almost every `u ∈ (0,t]`, for `μ`-almost every path. The proof uses Fubini in the
-time variable; joint measurability of `convolvedMartingale` and of the forcing `g` is assumed. -/
-lemma ae_timewise_volterra_equation
+`timeMeasure`-almost every `u ∈ (0,t]`, for `μ`-almost every path, with the convolved martingale
+replaced by the jointly measurable version `V`. -/
+lemma ae_timewise_volterra_equation_version
     {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J] {B : J → ℝ≥0 → Ω → ℝ}
     {hB : IsBrownianFamily B ℱ μ} {T : ℝ≥0} {α : ℝ}
@@ -124,13 +42,14 @@ lemma ae_timewise_volterra_equation
     (hSol : IsVolterraSolution hB (convCoeff (fractionalKernel α) b)
       (convCoeff (fractionalKernel α) σc) T g X)
     (hg_meas : Measurable (Function.uncurry fun u (ω : Ω) => g u ω ()))
-    (hM_meas : Measurable (Function.uncurry fun u (ω : Ω) =>
-      convolvedMartingale hSol u ω))
+    (V : ℝ≥0 → Ω → ℝ)
+    (hVmeas : Measurable (Function.uncurry V))
+    (hVeq : ∀ t ≤ T, V t =ᵐ[μ] convolvedMartingale hSol t)
     {t : ℝ≥0} (ht : t ≤ T) :
     ∀ᵐ ω ∂μ, ∀ᵐ u ∂(timeMeasureT t),
       X u ω () - g u ω () =
         volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u
-          + convolvedMartingale hSol u ω := by
+          + V u ω := by
   let D' : ℝ≥0 → Ω → ℝ := fun u ω =>
     ∫ s in Ioc 0 T,
       (if s ≤ u then fractionalKernel α (u - s) * b s (X s ω) () else 0) ∂timeMeasure
@@ -139,13 +58,12 @@ lemma ae_timewise_volterra_equation
   have hDmeas : Measurable (Function.uncurry D') :=
     measurable_volterraDrift_param hSol.adapted hSol.continuous hb_cont
   let P : ℝ≥0 → Ω → Prop := fun u ω =>
-    X u ω () - g u ω () = D' u ω + convolvedMartingale hSol u ω
+    X u ω () - g u ω () = D' u ω + V u ω
   have hSet : MeasurableSet {p : ℝ≥0 × Ω | P p.1 p.2} := by
     have hL : Measurable fun p : ℝ≥0 × Ω => X p.1 p.2 () - g p.1 p.2 () :=
       hXmeas.sub hg_meas
-    have hR : Measurable fun p : ℝ≥0 × Ω =>
-        D' p.1 p.2 + convolvedMartingale hSol p.1 p.2 :=
-      hDmeas.add hM_meas
+    have hR : Measurable fun p : ℝ≥0 × Ω => D' p.1 p.2 + V p.1 p.2 :=
+      hDmeas.add hVmeas
     exact measurableSet_eq_fun hL hR
   have hD'_eq : ∀ u (ω : Ω), u ≤ T →
       D' u ω = volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u := by
@@ -170,7 +88,7 @@ lemma ae_timewise_volterra_equation
     rw [timeMeasureT, ae_restrict_iff' measurableSet_Ioc]
     apply ae_of_all
     intro u hu
-    filter_upwards [hSol.equation u hu.2] with ω hω
+    filter_upwards [hSol.equation u hu.2, hVeq u hu.2] with ω hω hV
     have hω := hω ()
     have hD : (∫ s in Ioc 0 u,
         convCoeff (fractionalKernel α) b u s (X s ω) () ∂timeMeasure) = D' u ω := by
@@ -181,6 +99,7 @@ lemma ae_timewise_volterra_equation
       simp [convolvedMartingale, hu.2]
     rw [hD, hM] at hω
     dsimp only [P]
+    rw [hV]
     linarith
   have hProd : ∀ᵐ p ∂((timeMeasureT T).prod μ), P p.1 p.2 :=
     (Measure.ae_prod_iff_ae_ae (μ := timeMeasureT T) (ν := μ) hSet).2 hEqTime
@@ -208,10 +127,8 @@ lemma ae_timewise_volterra_equation
   rw [hD'_eq u ω huT] at hu
   exact hu
 
-/-- **Per-time singular resolvent inversion from a timewise Volterra equation.** For each fixed
-`t ≤ T`, the almost-everywhere-in-time Volterra equation suffices for the stochastic resolvent
-inversion. No simultaneous-in-time equation is used. -/
-theorem resolvent_inversion_perTime_of_timewise_equation
+/-- **Per-time singular resolvent inversion from a timewise Volterra equation with a version.** -/
+theorem resolvent_inversion_perTime_of_timewise_equation_version
     {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J] {B : J → ℝ≥0 → Ω → ℝ}
     {hB : IsBrownianFamily B ℱ μ} {T : ℝ≥0} {α : ℝ}
@@ -224,11 +141,12 @@ theorem resolvent_inversion_perTime_of_timewise_equation
     (hg_cont : ∀ ω, Continuous fun t : ℝ≥0 => g t ω ())
     (hSol : IsVolterraSolution hB (convCoeff (fractionalKernel α) b)
       (convCoeff (fractionalKernel α) σc) T g X)
+    (V : ℝ≥0 → Ω → ℝ)
     (hTimeEq : ∀ t ≤ T, ∀ᵐ ω ∂μ, ∀ᵐ u ∂(timeMeasureT t),
       X u ω () - g u ω () =
         volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u
-          + convolvedMartingale hSol u ω)
-    (hStoch : StochasticConvolutionIdentity hSol hσ_cont) :
+          + V u ω)
+    (hStoch : StochasticConvolutionIdentityVersion hSol V hσ_cont) :
     ∀ t ≤ T, ∀ᵐ ω ∂μ,
       volterraSolutionZ hB T b σc X hSol.adapted hSol.continuous hσ_cont t ω =
         resolventConv α (fun u => X u ω () - g u ω ()) t := by
@@ -239,7 +157,7 @@ theorem resolvent_inversion_perTime_of_timewise_equation
   filter_upwards [hTimeEq t ht, hStoch t ht] with ω hEq_u hStochω
   let D : ℝ≥0 → ℝ := fun u =>
     volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u
-  let M : ℝ≥0 → ℝ := fun u => convolvedMartingale hSol u ω
+  let M : ℝ≥0 → ℝ := fun u => V u ω
   have hEq_r : ∀ᵐ r ∂(timeMeasureT t),
       X (t - r) ω () - g (t - r) ω () = D (t - r) + M (t - r) :=
     hmp.quasiMeasurePreserving.ae hEq_u
@@ -308,10 +226,8 @@ theorem resolvent_inversion_perTime_of_timewise_equation
   rw [hRes, hZeq]
   simp only [driftPath]
 
-
-/-- **Simultaneous-in-time singular resolvent inversion from a timewise Volterra equation.**
-The per-time inversion is upgraded to all times in `[0,T]` at once by continuity in `t`. -/
-theorem resolvent_inversion_ae_forall_of_timewise_equation
+/-- **Simultaneous-in-time singular resolvent inversion from a timewise equation with a version.** -/
+theorem resolvent_inversion_ae_forall_of_timewise_equation_version
     {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J] {B : J → ℝ≥0 → Ω → ℝ}
     {hB : IsBrownianFamily B ℱ μ} {T : ℝ≥0} {α : ℝ}
@@ -325,16 +241,17 @@ theorem resolvent_inversion_ae_forall_of_timewise_equation
     (hg_cont : ∀ ω, Continuous fun t : ℝ≥0 => g t ω ())
     (hSol : IsVolterraSolution hB (convCoeff (fractionalKernel α) b)
       (convCoeff (fractionalKernel α) σc) T g X)
+    (V : ℝ≥0 → Ω → ℝ)
     (hTimeEq : ∀ t ≤ T, ∀ᵐ ω ∂μ, ∀ᵐ u ∂(timeMeasureT t),
       X u ω () - g u ω () =
         volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u
-          + convolvedMartingale hSol u ω)
-    (hStoch : StochasticConvolutionIdentity hSol hσ_cont) :
+          + V u ω)
+    (hStoch : StochasticConvolutionIdentityVersion hSol V hσ_cont) :
     ∀ᵐ ω ∂μ, ∀ t ≤ T,
       volterraSolutionZ hB T b σc X hSol.adapted hSol.continuous hσ_cont t ω =
         resolventConv α (fun u => X u ω () - g u ω ()) t := by
-  have hper := resolvent_inversion_perTime_of_timewise_equation hα0 hα1 hb_cont hσ_cont
-    hg_cont hSol hTimeEq hStoch
+  have hper := resolvent_inversion_perTime_of_timewise_equation_version hα0 hα1 hb_cont hσ_cont
+    hg_cont hSol V hTimeEq hStoch
   have hZcont : ∀ᵐ ω ∂μ, ContinuousOn (fun t =>
       volterraSolutionZ hB T b σc X hSol.adapted hSol.continuous hσ_cont t ω)
       (Icc 0 T) := by
@@ -380,11 +297,9 @@ theorem resolvent_inversion_ae_forall_of_timewise_equation
     exact continuousOn_resolventConv hα1 hFc
   exact ae_forall_eq_of_continuousOn T hZcont hRcont hper
 
-/-- **Singular resolvent inversion from `IsVolterraSolution` alone**, assuming the joint
-measurability of the singular stochastic convolution `convolvedMartingale` and of the forcing.
-The per-time equation is lifted to a timewise a.e. equation by Fubini, then inverted per time and
-upgraded to all times simultaneously by continuity. -/
-theorem resolvent_inversion_ae_forall_of_stochastic_convolution_noSimultaneous
+/-- **Singular resolvent inversion from `IsVolterraSolution` and a jointly measurable version `V`
+of the convolved martingale.** -/
+theorem resolvent_inversion_ae_forall_of_version
     {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J] {B : J → ℝ≥0 → Ω → ℝ}
     {hB : IsBrownianFamily B ℱ μ} {T : ℝ≥0} {α : ℝ}
@@ -399,55 +314,19 @@ theorem resolvent_inversion_ae_forall_of_stochastic_convolution_noSimultaneous
     (hSol : IsVolterraSolution hB (convCoeff (fractionalKernel α) b)
       (convCoeff (fractionalKernel α) σc) T g X)
     (hg_meas : Measurable (Function.uncurry fun u (ω : Ω) => g u ω ()))
-    (hM_meas : Measurable (Function.uncurry fun u (ω : Ω) =>
-      convolvedMartingale hSol u ω))
-    (hStoch : StochasticConvolutionIdentity hSol hσ_cont) :
+    (V : ℝ≥0 → Ω → ℝ)
+    (hVmeas : Measurable (Function.uncurry V))
+    (hVeq : ∀ t ≤ T, V t =ᵐ[μ] convolvedMartingale hSol t)
+    (hStochV : StochasticConvolutionIdentityVersion hSol V hσ_cont) :
     ∀ᵐ ω ∂μ, ∀ t ≤ T,
       volterraSolutionZ hB T b σc X hSol.adapted hSol.continuous hσ_cont t ω =
         resolventConv α (fun u => X u ω () - g u ω ()) t := by
-  have hTimeEq : ∀ t ≤ T, ∀ᵐ ω ∂μ, ∀ᵐ u ∂(timeMeasureT t),
+  have hTimeEqV : ∀ t ≤ T, ∀ᵐ ω ∂μ, ∀ᵐ u ∂(timeMeasureT t),
       X u ω () - g u ω () =
         volterraDrift (fractionalKernel α) (fun s => b s (X s ω) ()) u
-          + convolvedMartingale hSol u ω :=
-    fun t ht => ae_timewise_volterra_equation hb_cont hSol hg_meas hM_meas ht
-  exact resolvent_inversion_ae_forall_of_timewise_equation hα0 hα1 hBc hb_cont hσ_cont
-    hg_cont hSol hTimeEq hStoch
+          + V u ω :=
+    fun t ht => ae_timewise_volterra_equation_version hb_cont hSol hg_meas V hVmeas hVeq ht
+  exact resolvent_inversion_ae_forall_of_timewise_equation_version hα0 hα1 hBc hb_cont hσ_cont
+    hg_cont hSol V hTimeEqV hStochV
 
-
-/-- **Constant-forcing special case**: if `g` is a constant scalar forcing, only joint
-measurability of the singular stochastic convolution `convolvedMartingale` remains as a
-regularity hypothesis. -/
-theorem resolvent_inversion_ae_forall_of_stochastic_convolution_noSimultaneous_const_g
-    {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-    {ℱ : Filtration ℝ≥0 mΩ} {J : Type*} [Fintype J] {B : J → ℝ≥0 → Ω → ℝ}
-    {hB : IsBrownianFamily B ℱ μ} {T : ℝ≥0} {α : ℝ}
-    (hα0 : 0 < α) (hα1 : α < 1)
-    (hBc : ∀ j ω, Continuous fun t => B j t ω)
-    {b : ℝ≥0 → (Unit → ℝ) → Unit → ℝ}
-    {σc : ℝ≥0 → (Unit → ℝ) → Unit → J → ℝ}
-    {g X : ℝ≥0 → Ω → Unit → ℝ} {c : ℝ}
-    (hb_cont : Continuous fun p : ℝ≥0 × (Unit → ℝ) => b p.1 p.2 ())
-    (hσ_cont : ∀ j, Continuous fun p : ℝ≥0 × (Unit → ℝ) => σc p.1 p.2 () j)
-    (hg_cont : ∀ ω, Continuous fun t : ℝ≥0 => g t ω ())
-    (hg_const : ∀ t ω, g t ω () = c)
-    (hSol : IsVolterraSolution hB (convCoeff (fractionalKernel α) b)
-      (convCoeff (fractionalKernel α) σc) T g X)
-    (hM_meas : Measurable (Function.uncurry fun u (ω : Ω) =>
-      convolvedMartingale hSol u ω))
-    (hStoch : StochasticConvolutionIdentity hSol hσ_cont) :
-    ∀ᵐ ω ∂μ, ∀ t ≤ T,
-      volterraSolutionZ hB T b σc X hSol.adapted hSol.continuous hσ_cont t ω =
-        resolventConv α (fun u => X u ω () - g u ω ()) t := by
-  have hg_meas : Measurable (Function.uncurry fun u (ω : Ω) => g u ω ()) := by
-    have hfun : (Function.uncurry fun u (ω : Ω) => g u ω ()) =
-        fun _ : ℝ≥0 × Ω => c := by
-      funext p
-      exact hg_const p.1 p.2
-    rw [hfun]
-    exact measurable_const
-  exact resolvent_inversion_ae_forall_of_stochastic_convolution_noSimultaneous
-    hα0 hα1 hBc hb_cont hσ_cont hg_cont hSol hg_meas hM_meas hStoch
-
-
-end RoughLogSVSingularNoSimultaneous
-
+end RoughLogSVSingularVersionNoSim

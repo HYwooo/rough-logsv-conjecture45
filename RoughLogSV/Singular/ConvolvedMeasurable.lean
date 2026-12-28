@@ -1,5 +1,5 @@
-import RoughLogSVSingularFubini
-import RoughLogSVSingularNoSimultaneous
+import RoughLogSV.Singular.Fubini
+import RoughLogSV.Singular.NoSimultaneous
 import MathFinLib.Probability.Brownian.SDE.VolterraKernel
 import MathFinLib.Probability.Analysis.LpMulIsometry
 import MathFinLib.Probability.Analysis.JointVersion

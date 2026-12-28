@@ -2,7 +2,8 @@
 
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/HYwooo/rough-logsv-conjecture45/lean.yml?style=flat-square&logo=github)](https://github.com/HYwooo/rough-logsv-conjecture45/actions/workflows/lean.yml)
 
-**Authors:** Huayang WU (Individual Researcher) and Wei WANG (University of Macau)
+**Authors:** Huayang WU (Individual Researcher) and Wei WANG (University of Macau)  
+
 **Paper PDF:** [`paper/RoughLogSV_Conjecture45.pdf`](paper/RoughLogSV_Conjecture45.pdf) ([中文版 PDF](paper/RoughLogSV_Conjecture45_zh.pdf))  
 **Typst Source:** [`paper/rough_logsv_conjecture_4_5.typ`](paper/rough_logsv_conjecture_4_5.typ) & [`paper/bibliography.bib`](paper/bibliography.bib)  
 **Lean 4 Scope:** [`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and companion modules (Lean `v4.36.0`, Mathlib `v4.36.0`, MathFinLib `d8ce8e5`, zero `sorry`) formalize the deterministic real-analysis bounds, the stochastic-calculus reduction, and Conjecture 4.5 for the concrete fractional model in both regimes `H < 1/2` and `H = 1/2` (`RoughLogSVSingularFinal.conjecture_4_5_all`), under the model's standing assumption that a continuous non-negative Volterra solution exists. No `RoughVolterraBridge` or auxiliary stochastic-calculus hypothesis remains. The opt-in [`RoughLogSVContinuity`](RoughLogSVContinuity/README.md) target (contributions by Wei Wang) proves the continuous-solution criterion for nonzero completely monotone kernels and an explicit counterexample showing the logarithmic condition is not sufficient.
@@ -57,7 +58,7 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
 
 ## Lean 4 Formalization & Verification Scope
 
-[`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and its companion modules are built against Lean `v4.36.0`, Mathlib `v4.36.0`, and MathFinLib pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0`. The deterministic Layer 1 bounds and Layer 3 contradiction are machine-verified without `sorry`. The continuous-time stochastic layer is no longer left as a black-box existential: `RoughLogSVStochastic.lean`, `RoughLogSVGirsanov.lean`, `RoughLogSVInvariance.lean`, `RoughLogSVResolvent.lean`, `RoughLogSVStep2.lean`, and `RoughLogSVItoShift.lean` formalize Itô integration by parts, the Doléans–Dade Fatou bound, multi-driver Girsanov tilts, measure-change invariance for locally bounded Volterra integrands, the fractional Beta/resolvent identities, the deterministic fractional resolvent inversion, and the classical `K = 1` stochastic inversion. `RoughLogSVModel.lean` defines the paper's concrete stochastic Volterra model (`RoughVolterraModel`). For the singular regime `H < 1/2`, `RoughLogSVSingularShift.lean`, `RoughLogSVConvolvedVersion.lean`, `RoughLogSVSingularConvolution.lean`, and `RoughLogSVSingularResolventVersion.lean` prove the singular local-Itô comparisons, the unbounded singular stochastic-Fubini identity, and the `resolventZ` construction; `RoughLogSVSingularFinal.lean` assembles the full bridge and proves `conjecture_4_5_all` with no `RoughVolterraBridge` parameter. At `H = 1/2`, `RoughLogSVClassical.lean` proves `conjecture_4_5_classical`, also with no bridge parameter. The paper's model assumes $`S_0 > 0`$ throughout (the initial forward price divided out in $`S_T/S_0`$); in the Lean development both `VolterraMartingaleInterface` and `GeneralVolterraMartingaleInterface` carry `S₀ : ℝ` together with `hS₀_pos : 0 < S₀`, instantiated as `S₀ = 1` in the non-vacuity checks:
+[`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and its companion modules are built against Lean `v4.36.0`, Mathlib `v4.36.0`, and MathFinLib pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0`. The deterministic Layer 1 bounds and Layer 3 contradiction are machine-verified without `sorry`. The continuous-time stochastic layer is no longer left as a black-box existential: `RoughLogSV/Stochastic.lean`, `RoughLogSV/Girsanov.lean`, `RoughLogSV/Invariance.lean`, `RoughLogSV/Resolvent.lean`, `RoughLogSV/Step2.lean`, and `RoughLogSV/ItoShift.lean` formalize Itô integration by parts, the Doléans–Dade Fatou bound, multi-driver Girsanov tilts, measure-change invariance for locally bounded Volterra integrands, the fractional Beta/resolvent identities, the deterministic fractional resolvent inversion, and the classical `K = 1` stochastic inversion. `RoughLogSV/Model.lean` defines the paper's concrete stochastic Volterra model (`RoughVolterraModel`). For the singular regime `H < 1/2`, `RoughLogSV/Singular/Shift.lean`, `RoughLogSV/Singular/ConvolvedVersion.lean`, `RoughLogSV/Singular/Convolution.lean`, and `RoughLogSV/Singular/ResolventVersion.lean` prove the singular local-Itô comparisons, the unbounded singular stochastic-Fubini identity, and the `resolventZ` construction; `RoughLogSV/Singular/Final.lean` assembles the full bridge and proves `conjecture_4_5_all` with no `RoughVolterraBridge` parameter. At `H = 1/2`, `RoughLogSV/Classical.lean` proves `conjecture_4_5_classical`, also with no bridge parameter. The paper's model assumes $`S_0 > 0`$ throughout (the initial forward price divided out in $`S_T/S_0`$); in the Lean development both `VolterraMartingaleInterface` and `GeneralVolterraMartingaleInterface` carry `S₀ : ℝ` together with `hS₀_pos : 0 < S₀`, instantiated as `S₀ = 1` in the non-vacuity checks:
 
 - **Sections 1–3 (`conjecture_4_5`, Fractional & Classical $`H \in (0, 1/2]`$):**
   - *Layer 1 (Pure Real Analysis & Integral Estimates):* `resolvent_test_weight_eq`, `constant_test_weight_integral_eq`, `quadratic_variation_domination`, `main_interval_integrand_nonneg`, `endpoint_layer_pointwise_lower_bound`, `boundary_layer_integral_eq`, `split_integral_lower_bound`, `classical_endpoint_specialization`, and `exists_large_M_contradiction_margin`.
@@ -71,11 +72,11 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
   - Instantiates both interfaces in the strict-local-martingale regime (`E_S_T = 0 < 1 = S₀`) and explicitly verifies that all four inner stochastic requirements of `tilted_system` hold simultaneously without contradiction when either `σ₀ = c₀ = 0` or `q = 0` (`β = κ₂`), confirming contradictions cannot arise from vacuous field incompatibilities.
   - `#print axioms` confirms `conjecture_4_5`, `general_kernel_theorem_3`, `GeneralKernelParams.I₀_pos`, and `GeneralKernelParams.tail_le` depend solely on `[propext, Classical.choice, Quot.sound]`.
 
-### MathFinLib stochastic-calculus bridge (`RoughLogSVStochastic.lean` and companion modules)
+### MathFinLib stochastic-calculus bridge (`RoughLogSV/Stochastic.lean` and companion modules)
 
 [MathFinLib](https://github.com/formal-applied-math/mathfinlib) is pinned at `d8ce8e5fcb7e7a22e44f333b457789a32c0b8bd0` (Lean `v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, the same Mathlib revision as this project). Its build pulls `MathFinLib`, `BrownianMotion`, `LeanArchitect`, `subverso`, and `checkdecls`; the first build compiles these dependencies.
 
-`RoughLogSVStochastic.lean` currently proves the following paper-aligned stochastic-calculus ingredients (all axiom-audited against the same three standard axioms):
+`RoughLogSV/Stochastic.lean` currently proves the following paper-aligned stochastic-calculus ingredients (all axiom-audited against the same three standard axioms):
 
 - `exists_two_brownian_family`: filtered probability space with two independent continuous Brownian motions (`W^{(0)}, W^{(1)}`).
 - `fractionalKernel_isVolterraKernel`: MathFinLib `IsVolterraKernel` for `t^(H−1/2)/Γ(H+1/2)`, `0 < H ≤ 1/2`.
@@ -88,18 +89,18 @@ Parameters: $`T = 0.01`$, $`\sigma_0 = 0.5`$, $`c_1 = -2.0`$, $`q = 0.6`$, $`\va
 
 The companion modules formalize the remaining analytic bridges:
 
-- **`RoughLogSVGirsanov.lean`**: `step1_multi_driver_share_measure_tilt` (two-driver share-measure tilt: `(B⁰ − ∫σ, B¹)` is a Brownian family under the density measure) and `step1_multi_driver_linear_combination` (unit linear combinations with drift `−a∫σ`).
-- **`RoughLogSVInvariance.lean`**: `localItoMod_ae_eq_of_absolutelyContinuous`, `isVolterraSolution_of_localItoMod_ae_eq`, and `isVolterraSolution_of_absolutelyContinuous_sameDriver_of_continuous` (Volterra-solution invariance under equivalent measures and continuous/bounded coefficients).
-- **`RoughLogSVResolvent.lean`**: `intervalIntegral_triangle_swap`, `resolvent_beta_integral_eq`, `deterministic_resolvent_weight_identity`, and `ModelParams.resolvent_weight_identity` (Step 2 deterministic Fubini reduction to the `W₂` weight).
-- **`RoughLogSVAssembly.lean`**: horizon conversion `p.T ↔ horizon p : ℝ≥0`, `timeMeasure ↔ intervalIntegral`, and the `W₂`/`leadingTerm` bridges.
-- **`RoughLogSVItoShift.lean`**: local-Itô drift-shift identities `localItoMod_eq_add_of_integralOperator`, `localItoMod_sub_driftPath`, and the model specializations `shareIto_of_locallyBounded`, `constIto_of_locallyBounded`.
-- **`RoughLogSVClassical.lean`**: discharges `RoughVolterraBridge` at `H = 1/2` (`classicalBridge`) and proves `conjecture_4_5_classical` with no bridge parameter.
-- **`RoughLogSVSingularShift.lean`**: `singular_shareIto` and `singular_constIto`, the singular-kernel local-Itô shift theorems for the share and constant-drift tilts.
-- **`RoughLogSVSingularFubini.lean`**: fractional-kernel Beta/resolvent reduction and the `resolventZ` bridge construction at `H < 1/2`.
-- **`RoughLogSVSingularNoSimultaneous.lean`**: removes the simultaneous-in-time Volterra equation assumption and reduces the singular step to per-time equations plus a stochastic convolution identity.
-- **`RoughLogSVConvolvedMeasurable.lean`** and **`RoughLogSVConvolvedVersion.lean`**: construct a jointly measurable global version of `convolvedMartingale` by stopping at `volterraExit` levels.
-- **`RoughLogSVSingularConvolution.lean`**: proves the unbounded singular stochastic-Fubini identity `stochasticConvolutionIdentityVersion` (and its bounded-process helpers) with no boundedness assumption on the state.
-- **`RoughLogSVSingularVersionNoSim.lean`**, **`RoughLogSVSingularResolventVersion.lean`**, **`RoughLogSVSingularBridge.lean`**, and **`RoughLogSVSingularFinal.lean`**: assemble the version-based resolvent inversion, construct `singularBridge`, and prove `conjecture_4_5_all : ∫ ω, M.priceDensity ω ∂M.μ < 1` for all `0 < H ≤ 1/2` with no `RoughVolterraBridge` parameter.
+- **`RoughLogSV/Girsanov.lean`**: `step1_multi_driver_share_measure_tilt` (two-driver share-measure tilt: `(B⁰ − ∫σ, B¹)` is a Brownian family under the density measure) and `step1_multi_driver_linear_combination` (unit linear combinations with drift `−a∫σ`).
+- **`RoughLogSV/Invariance.lean`**: `localItoMod_ae_eq_of_absolutelyContinuous`, `isVolterraSolution_of_localItoMod_ae_eq`, and `isVolterraSolution_of_absolutelyContinuous_sameDriver_of_continuous` (Volterra-solution invariance under equivalent measures and continuous/bounded coefficients).
+- **`RoughLogSV/Resolvent.lean`**: `intervalIntegral_triangle_swap`, `resolvent_beta_integral_eq`, `deterministic_resolvent_weight_identity`, and `ModelParams.resolvent_weight_identity` (Step 2 deterministic Fubini reduction to the `W₂` weight).
+- **`RoughLogSV/Assembly.lean`**: horizon conversion `p.T ↔ horizon p : ℝ≥0`, `timeMeasure ↔ intervalIntegral`, and the `W₂`/`leadingTerm` bridges.
+- **`RoughLogSV/ItoShift.lean`**: local-Itô drift-shift identities `localItoMod_eq_add_of_integralOperator`, `localItoMod_sub_driftPath`, and the model specializations `shareIto_of_locallyBounded`, `constIto_of_locallyBounded`.
+- **`RoughLogSV/Classical.lean`**: discharges `RoughVolterraBridge` at `H = 1/2` (`classicalBridge`) and proves `conjecture_4_5_classical` with no bridge parameter.
+- **`RoughLogSV/Singular/Shift.lean`**: `singular_shareIto` and `singular_constIto`, the singular-kernel local-Itô shift theorems for the share and constant-drift tilts.
+- **`RoughLogSV/Singular/Fubini.lean`**: fractional-kernel Beta/resolvent reduction and the `resolventZ` bridge construction at `H < 1/2`.
+- **`RoughLogSV/Singular/NoSimultaneous.lean`**: removes the simultaneous-in-time Volterra equation assumption and reduces the singular step to per-time equations plus a stochastic convolution identity.
+- **`RoughLogSV/Singular/ConvolvedMeasurable.lean`** and **`RoughLogSV/Singular/ConvolvedVersion.lean`**: construct a jointly measurable global version of `convolvedMartingale` by stopping at `volterraExit` levels.
+- **`RoughLogSV/Singular/Convolution.lean`**: proves the unbounded singular stochastic-Fubini identity `stochasticConvolutionIdentityVersion` (and its bounded-process helpers) with no boundedness assumption on the state.
+- **`RoughLogSV/Singular/VersionNoSim.lean`**, **`RoughLogSV/Singular/ResolventVersion.lean`**, **`RoughLogSV/Singular/Bridge.lean`**, and **`RoughLogSV/Singular/Final.lean`**: assemble the version-based resolvent inversion, construct `singularBridge`, and prove `conjecture_4_5_all : ∫ ω, M.priceDensity ω ∂M.μ < 1` for all `0 < H ≤ 1/2` with no `RoughVolterraBridge` parameter.
 
 **Formalization boundary.** The model `RoughVolterraModel` includes the paper's assumption that a continuous non-negative solution of the Volterra equation exists. Lean proves `conjecture_4_5_all` for every such model without bridge parameters, but global existence, uniqueness, and non-negativity of the solution are not proved in Lean. The general completely monotone-kernel theorem `general_kernel_theorem_3` remains conditional on the abstract `GeneralVolterraMartingaleInterface`, and the Gripenberg first-kind resolvent existence theorem is not formalized.
 
@@ -148,25 +149,28 @@ python scripts/generate_figures.py
 ├── lake-manifest.json
 ├── lean-toolchain
 ├── RoughLogSVConjecture45.lean
-├── RoughLogSVStochastic.lean
-├── RoughLogSVGirsanov.lean
-├── RoughLogSVInvariance.lean
-├── RoughLogSVResolvent.lean
-├── RoughLogSVAssembly.lean
-├── RoughLogSVStep2.lean
-├── RoughLogSVModel.lean
-├── RoughLogSVItoShift.lean
-├── RoughLogSVClassical.lean
-├── RoughLogSVSingularShift.lean
-├── RoughLogSVSingularFubini.lean
-├── RoughLogSVSingularNoSimultaneous.lean
-├── RoughLogSVSingularConvolvedMeasurable.lean
-├── RoughLogSVConvolvedVersion.lean
-├── RoughLogSVSingularConvolution.lean
-├── RoughLogSVSingularVersionNoSim.lean
-├── RoughLogSVSingularResolventVersion.lean
-├── RoughLogSVSingularBridge.lean
-├── RoughLogSVSingularFinal.lean
+├── RoughLogSV.lean
+├── RoughLogSV/
+│   ├── Assembly.lean
+│   ├── Classical.lean
+│   ├── Girsanov.lean
+│   ├── Invariance.lean
+│   ├── ItoShift.lean
+│   ├── Model.lean
+│   ├── Resolvent.lean
+│   ├── Step2.lean
+│   ├── Stochastic.lean
+│   └── Singular/
+│       ├── Bridge.lean
+│       ├── ConvolvedMeasurable.lean
+│       ├── ConvolvedVersion.lean
+│       ├── Convolution.lean
+│       ├── Final.lean
+│       ├── Fubini.lean
+│       ├── NoSimultaneous.lean
+│       ├── ResolventVersion.lean
+│       ├── Shift.lean
+│       └── VersionNoSim.lean
 ├── RoughLogSVContinuity.lean
 ├── RoughLogSVContinuity/
 ├── scripts/

@@ -1,4 +1,4 @@
-import RoughLogSVStochastic
+import RoughLogSV.Stochastic
 import MathFinLib.Probability.Brownian.Ito.Filtered.CorrelatedNoise
 import MathFinLib.Probability.Brownian.Ito.Filtered.BrownianFamily
 import MathFinLib.Probability.Brownian.LevyCharacterization

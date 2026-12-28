@@ -1,5 +1,5 @@
 /-
-  RoughLogSVStep2.lean
+  RoughLogSV/Step2.lean
   ==============================================================================
   Step 2 of the proof of Conjecture 4.5: the first-kind resolvent inversion.
 
@@ -16,9 +16,9 @@
 -/
 
 import RoughLogSVConjecture45
-import RoughLogSVResolvent
-import RoughLogSVAssembly
-import RoughLogSVStochastic
+import RoughLogSV.Resolvent
+import RoughLogSV.Assembly
+import RoughLogSV.Stochastic
 import MathFinLib.Probability.Brownian.SDE.VolterraEquation
 import MathFinLib.Probability.Brownian.Ito.Filtered.LocalItoIntegral
 import MathFinLib.Probability.Brownian.Ito.Filtered.ItoHorizon

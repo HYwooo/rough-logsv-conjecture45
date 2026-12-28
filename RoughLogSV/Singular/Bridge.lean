@@ -1,6 +1,6 @@
-import RoughLogSVClassical
-import RoughLogSVSingularShift
-import RoughLogSVSingularFubini
+import RoughLogSV.Classical
+import RoughLogSV.Singular.Shift
+import RoughLogSV.Singular.Fubini
 
 /-!
 # Singular-kernel bridge (`H < 1 / 2`) for the concrete Volterra model

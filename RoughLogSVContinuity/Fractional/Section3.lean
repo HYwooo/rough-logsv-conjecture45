@@ -1,5 +1,5 @@
 import RoughLogSVContinuity.Fractional.Boundary
-import RoughLogSVStochastic
+import RoughLogSV.Stochastic
 
 open MeasureTheory ProbabilityTheory Set Filter Topology RoughLogSVConjecture45
 open MathFinLib MathFinLib.FilteredIto MathFinLib.FilteredIto.LocalIto

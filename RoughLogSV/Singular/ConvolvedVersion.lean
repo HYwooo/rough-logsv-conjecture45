@@ -1,4 +1,4 @@
-import RoughLogSVSingularConvolvedMeasurable
+import RoughLogSV.Singular.ConvolvedMeasurable
 import MathFinLib.Probability.Brownian.Ito.Filtered.StoppedIntegral
 import MathFinLib.Probability.Brownian.ExitTime
 

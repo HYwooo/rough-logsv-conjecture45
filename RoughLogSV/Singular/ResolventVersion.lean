@@ -1,13 +1,13 @@
 /-
-  RoughLogSVSingularResolventVersion.lean
+  RoughLogSV/Singular/ResolventVersion.lean
   ==============================================================================
   Version-based singular-kernel `resolventZ` bridge field: replace the canonical
   `convolvedMartingale` by an arbitrary jointly measurable version `V`.
 -/
 
-import RoughLogSVSingularFubini
-import RoughLogSVSingularVersionNoSim
-import RoughLogSVSingularConvolution
+import RoughLogSV.Singular.Fubini
+import RoughLogSV.Singular.VersionNoSim
+import RoughLogSV.Singular.Convolution
 
 noncomputable section
 

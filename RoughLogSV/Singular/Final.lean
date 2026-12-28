@@ -1,5 +1,5 @@
 /-
-  RoughLogSVSingularFinal.lean
+  RoughLogSV/Singular/Final.lean
   ==============================================================================
   Final `H < 1/2` assembly: construct the `RoughVolterraBridge` fields from
   the singular-kernel local-Itô shifts, the tilted-solution invariance and the
@@ -7,12 +7,12 @@
   martingale inequality for the concrete rough log-normal model.
 -/
 
-import RoughLogSVModel
-import RoughLogSVSingularShift
-import RoughLogSVSingularBridge
-import RoughLogSVSingularFubini
-import RoughLogSVSingularResolventVersion
-import RoughLogSVSingularConvolution
+import RoughLogSV.Model
+import RoughLogSV.Singular.Shift
+import RoughLogSV.Singular.Bridge
+import RoughLogSV.Singular.Fubini
+import RoughLogSV.Singular.ResolventVersion
+import RoughLogSV.Singular.Convolution
 
 noncomputable section
 

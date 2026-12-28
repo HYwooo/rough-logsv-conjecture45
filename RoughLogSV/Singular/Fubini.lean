@@ -1,5 +1,5 @@
 /-
-  RoughLogSVSingularFubini.lean
+  RoughLogSV/Singular/Fubini.lean
   ==============================================================================
   Singular-kernel resolvent bridge (`H < 1/2`, `0 < α < 1`) for the concrete
   rough log-normal stochastic-volatility model.
@@ -26,9 +26,9 @@
   truncation-and-passage-to-the-limit argument.
 -/
 
-import RoughLogSVModel
-import RoughLogSVStep2
-import RoughLogSVResolvent
+import RoughLogSV.Model
+import RoughLogSV.Step2
+import RoughLogSV.Resolvent
 
 noncomputable section
 

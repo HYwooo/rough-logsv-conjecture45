@@ -1,5 +1,5 @@
-import RoughLogSVStochastic
-import RoughLogSVModel
+import RoughLogSV.Stochastic
+import RoughLogSV.Model
 import MathFinLib.Probability.Martingales.FiniteVariationIntegral
 import MathFinLib.Probability.Martingales.Semimartingale.IntegralRules
 import MathFinLib.Probability.Martingales.Semimartingale.BrownianIntegral

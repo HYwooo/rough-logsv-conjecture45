@@ -1,13 +1,13 @@
 /-
-  RoughLogSVSingularConvolution.lean
+  RoughLogSV/Singular/Convolution.lean
   ==============================================================================
   Attempt to close the singular stochastic convolution associativity gap
   (`StochasticConvolutionIdentity`) for the fractional kernel `K_α`, `1/2 < α < 1`.
 -/
 
-import RoughLogSVSingularFubini
-import RoughLogSVSingularConvolvedMeasurable
-import RoughLogSVConvolvedVersion
+import RoughLogSV.Singular.Fubini
+import RoughLogSV.Singular.ConvolvedMeasurable
+import RoughLogSV.Singular.ConvolvedVersion
 import MathFinLib.Probability.Analysis.LpMulIsometry
 import MathFinLib.Probability.Brownian.Ito.StochasticFubini
 import MathFinLib.Probability.Brownian.Ito.StochasticFubiniIto

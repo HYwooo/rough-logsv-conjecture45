@@ -1,6 +1,6 @@
-import RoughLogSVClassical
-import RoughLogSVItoShift
-import RoughLogSVModel
+import RoughLogSV.Classical
+import RoughLogSV.ItoShift
+import RoughLogSV.Model
 
 /-!
 # Singular-kernel local Itô drift shifts

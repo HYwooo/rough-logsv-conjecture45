@@ -1,9 +1,9 @@
 import RoughLogSVConjecture45
-import RoughLogSVStochastic
-import RoughLogSVGirsanov
-import RoughLogSVInvariance
-import RoughLogSVResolvent
-import RoughLogSVAssembly
+import RoughLogSV.Stochastic
+import RoughLogSV.Girsanov
+import RoughLogSV.Invariance
+import RoughLogSV.Resolvent
+import RoughLogSV.Assembly
 import MathFinLib.Probability.Brownian.Ito.Filtered.LocalItoLinear
 import MathFinLib.Probability.Brownian.Ito.Filtered.CorrelatedNoise
 
