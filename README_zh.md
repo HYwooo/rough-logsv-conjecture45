@@ -152,6 +152,36 @@ lake build RoughLogSVContinuity   # optional continuity-criterion target
 python scripts/generate_figures.py
 ```
 
+## 面向 Agent 的同行评审指南
+
+本节面向自动评审器和研究型 Agent。评审应分别判断数学命题、论文与 Lean 形式化；除非任务明确要求修改，否则评审过程保持只读。
+
+**事实基准。**
+
+- 形式化目标：`RoughLogSVSingularFinal.conjecture_4_5_all`（分数核 `0 < H ≤ 1/2`）与 `RoughLogSVConjecture45.general_kernel_theorem_3`（一般完全单调核，条件为 `GeneralVolterraMartingaleInterface`）。可选目标为 `RoughLogSVContinuity`，见 [`RoughLogSVContinuity/README.md`](RoughLogSVContinuity/README.md)。
+- 适用范围以 Lean 声明以及“Lean 4 形式化与验证范围”“局限性与未来方向”中的常设假设为准：`RoughVolterraModel` 假设连续全局非负解存在；`GeneralVolterraMartingaleInterface` 尚未被无条件实例化；`RoughLogSVContinuity` 只覆盖连续适应解。不要把已披露的假设当作隐藏假设报告；若 Lean 声明、论文主张与 README 出现不一致，则应报告。
+- Left to Solve 条目是另一份 Lean 命题，不是可直接导入的等价证明；详见“优先级、版本历史与 Left to Solve 形式化”。
+
+**必做检查（只读）。**
+
+1. 查看改动 diff，并对照论文与 Lean 中对应声明及其上下文证明。
+2. 运行源码卫生检查：`python3 scripts/check_lean_hygiene.py`（Windows 可用 `python scripts/check_lean_hygiene.py`）。该检查是源码门禁，不等同于内核证明审计。
+3. 在固定工具链的干净环境中运行 `lake build` 与 `lake build RoughLogSVContinuity`。同一个 `.lake` 目录内不要并发启动多个 Lake 写入/构建任务。确认退出码为 0，并确认 `#print axioms` 只出现 `[propext, Classical.choice, Quot.sound]`。
+4. 文档改动须在 `paper/` 中编译中英文 Typst 论文，并核对 README 与论文的陈述、公式、链接和数值表是否一致；不要手工修改生成的 PDF。
+5. 如果某条命令无法运行，须明确说明，并区分“静态检查”与“已执行的验证”。
+
+**重点核查。**
+
+- 命题保真度：每条 Lean 声明的前提与结论是否与论文/README 一致；核对 `H`、`ε`、`θ`、`κ_i`、`β`、`σ_0`、时域、非负性与测度论约定。
+- 非空性：检查 `NonVacuityChecks` 与接口一致性，确认常设假设彼此相容，不存在静默矛盾。
+- 证明完整性：可执行代码中没有 `sorry`/`admit`、自定义公理、`opaque`、`unsafe`、`native_decide` 或编译器信任漏洞；`conjecture_4_5_all` 不暗含桥参数；所引外部定理确实适用。
+- 边界主张：区分已证明的必要性与引用的充分性（`Corollary 2`），区分可选连续性判据与主定理；在声称存在缺口前先检查已披露的局限。
+- 文档一致性：数学公式、数值表、引用和 Left to Solve 对比须与实现一致；不得声称仓库或链接无法支持的优先权或外部结论。
+
+**报告格式。**
+
+使用严重级别 `blocking`、`major`、`minor`、`question`。每条发现给出 `path:line`、被质疑的主张或命令、最小证据或复现步骤，以及最小修复建议。明确列出实际执行的检查及其退出状态；未检查项标为 `not checked`，不要暗示已经通过。不要为了让检查通过而弱化定理、增加公理或删除边界说明。
+
 ## 优先级、版本历史与 Left to Solve 形式化
 
 初始提交 `c7079bf`（2026 年 11 月 27 日）已包含论文的四个主要证明步骤：计价单位测度归约、常漂移 Cameron–Martin 倾斜、带二次检验函数的第一类预解，以及 Doléans–Dade 上鞅矛盾。

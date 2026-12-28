@@ -150,6 +150,36 @@ lake build RoughLogSVContinuity   # optional continuity-criterion target
 python scripts/generate_figures.py
 ```
 
+## Peer Review Guide for Agents
+
+This section is for automated reviewers and research agents. A review must evaluate the mathematical claim, the paper, and the Lean formalization separately; unless the task explicitly asks for changes, keep the review read-only.
+
+**Ground truth.**
+
+- Formal targets: `RoughLogSVSingularFinal.conjecture_4_5_all` (fractional kernels, `0 < H ≤ 1/2`) and `RoughLogSVConjecture45.general_kernel_theorem_3` (general completely monotone kernels, conditional on `GeneralVolterraMartingaleInterface`). The optional target is `RoughLogSVContinuity`; see [`RoughLogSVContinuity/README.md`](RoughLogSVContinuity/README.md).
+- Scope is fixed by the Lean statements and by the standing assumptions in "Lean 4 Formalization & Verification Scope" and "Limitations and Future Directions": `RoughVolterraModel` assumes a continuous global non-negative solution; `GeneralVolterraMartingaleInterface` is not discharged unconditionally; `RoughLogSVContinuity` covers continuous adapted solutions only. Do not report disclosed assumptions as hidden assumptions; do report any mismatch among a Lean statement, the paper, and the README.
+- The Left to Solve entry is a different Lean proposition, not an equivalent import; see "Priority, version history, and the Left to Solve formalization".
+
+**Required checks (read-only).**
+
+1. Inspect the changed diff and read the corresponding statements and surrounding proof sections in the paper and Lean.
+2. Run the source hygiene scan: `python3 scripts/check_lean_hygiene.py` (on Windows, `python scripts/check_lean_hygiene.py`). This is a source gate, not a kernel proof audit.
+3. In a clean environment with the pinned toolchain, run `lake build` and `lake build RoughLogSVContinuity`. Never run concurrent Lake write/build jobs in the same `.lake` directory. Confirm exit code 0 and confirm that the `#print axioms` output uses only `[propext, Classical.choice, Quot.sound]`.
+4. For documentation changes, compile both Typst papers from `paper/` and check that README and paper definitions, formulas, links, and numerical tables agree. Do not edit generated PDFs by hand.
+5. If a command cannot run, say so explicitly and distinguish static inspection from executed verification.
+
+**What to verify.**
+
+- Statement fidelity: each Lean declaration's hypotheses and conclusion match the paper and README; check `H`, `ε`, `θ`, `κ_i`, `β`, `σ_0`, the horizon, nonnegativity, and measure-theoretic conventions.
+- Non-vacuity: inspect `NonVacuityChecks` and interface consistency; confirm the standing assumptions are mutually compatible and not silently contradictory.
+- Proof integrity: no executable `sorry`/`admit`, added axioms, `opaque`, `unsafe`, `native_decide`, or compiler-trust loopholes; `conjecture_4_5_all` contains no hidden bridge parameters; cited external theorems are actually applicable.
+- Boundary claims: distinguish proved necessity from cited sufficiency (`Corollary 2`), and distinguish the optional continuity criterion from the main theorem; check disclosed limitations before reporting a gap.
+- Documentation consistency: mathematical formulas, numerical tables, citations, and the Left to Solve comparison agree with the implementation; do not assert priority or external facts unsupported by the repository or its links.
+
+**Report format.**
+
+Use severity labels `blocking`, `major`, `minor`, and `question`. For each finding, give `path:line`, the challenged claim or command, minimal evidence or reproduction steps, and the smallest corrective action. State which checks you actually ran and their exit statuses; mark unchecked items as `not checked` rather than implying success. Do not weaken a theorem, add an axiom, or remove a boundary statement just to make a check pass.
+
 ## Priority, version history, and the Left to Solve formalization
 
 Initial commit `c7079bf` (27 November 2026) already contained the paper's four main proof steps: the share-measure reduction, the constant-drift Cameron–Martin tilt, the first-kind resolvent with quadratic test function, and the Doléans–Dade supermartingale contradiction.
