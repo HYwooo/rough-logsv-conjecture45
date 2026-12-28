@@ -37,7 +37,7 @@ lake build RoughLogSVContinuity
 lake env lean RoughLogSVContinuity.lean
 ~~~
 
-The target is opt-in. The [entry module](../RoughLogSVContinuity.lean) prints the axioms of seven results. Each should use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The target is opt-in. The [entry module](../RoughLogSVContinuity.lean) prints the axioms of 16 results. Each should use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean declaration | What to check |
 | --- | --- |
@@ -46,6 +46,11 @@ The target is opt-in. The [entry module](../RoughLogSVContinuity.lean) prints th
 | [Entropy.log_iff](Entropy/TailEquivalence.lean) and [Entropy.integral_stronger](Entropy/EntropyResults.lean) | The integral implies the one-scale logarithmic limit. |
 | [Entropy.gap](Entropy/EntropyResults.lean) and [Entropy.Example.counterexample](Entropy/Counterexample.lean) | A specific kernel satisfies the logarithmic limit but admits no continuous solution. |
 | [Entropy.realized](Entropy/EntropyResults.lean) | A single Brownian space witnesses both the counterexample and a solvable kernel outside all positive power bounds. |
+| [Entropy.weighted_representation](Entropy/Weighted.lean) and [Entropy.weighted_iff_condition](Entropy/Weighted.lean) | Time and spectral formulations of weighted integrability. |
+| [Entropy.integral_implies_weighted](Entropy/Weighted.lean) and [Entropy.weighted_locSq](Entropy/Weighted.lean) | Implications between the three integrability requirements. |
+| [Entropy.weighted_gap](Entropy/Weighted.lean) and [Entropy.weighted_counterexample](Entropy/Weighted.lean) | Failure of sufficiency even with both weaker conditions. |
+| [Entropy.divergence_of_L2](Entropy/Truncations.lean) and [Entropy.equation_one_iff_bounded](Entropy/Truncations.lean) | Divergence at a failing limit and a criterion under dominated approximation. |
+| [Entropy.Example.truncation_failure](Entropy/Truncations.lean) | Approximating the counterexample by well-posed finite mixtures. |
 
 Both sides of the main Lean equivalence explicitly record local square integrability. This avoids treating the value of a totalized integral on a nonintegrable input as evidence for the test.
 
@@ -73,7 +78,26 @@ $$
 
 The upper bound yields $E_*(h)\log(1/h)\to0$ by bracketing $h$ between consecutive radii. The lower bound forces the scale sum to dominate the harmonic series. The kernel is completely monotone and locally square integrable, yet there is no global continuous adapted solution, including when $\epsilon=0$. This does not contradict the conditional statement of Corollary 4.
 
-**Additional observation outside the Lean statements.** The same kernel satisfies the kernel integrability assumption in [Hamaguchi, Assumption 1](https://arxiv.org/pdf/2310.16030#page=5). Its representing measure has weighted mass $2e\sum_n b_n\sqrt{1+1/\lambda_n}<\infty$ for the weight $\min(1,\lambda^{-1/2})$. The solution concept and coefficient assumptions of that paper differ from those here.
+## Weighted integrability and approximation
+
+[Weighted.lean](Entropy/Weighted.lean) formalizes the equivalence stated just after [Hamaguchi, Assumption 1](https://arxiv.org/pdf/2310.16030#page=5). For a completely monotone kernel with representing measure $\mu$, put $w(0)=1$ and $w(\lambda)=\min(1,\lambda^{-1/2})$ for $\lambda>0$. Then
+
+$$
+J(K)=\int_0^1 \frac{|K(t)|}{\sqrt{t}}\,dt<\infty
+\quad\Longleftrightarrow\quad
+\int_{[0,\infty)}w(\lambda)\,\mu(d\lambda)<\infty.
+$$
+
+Indeed, inserting an exponential damping factor and integrating in time first gives a constant multiple of $(1+\lambda)^{-1/2}$, comparable to $w$. The least admissible weight $w$ is itself antitone, so this is equivalent to the existence of an integrable weight as in that assumption.
+
+The integral test implies $J(K)<\infty$ by Cauchy–Schwarz on the shells. In the completely monotone class, finite $J$ implies local square integrability. The kernel $K_*$ above has **both** finite $J$ and the logarithmic limit, yet it fails the integral test. This concerns the kernel hypothesis alone. Hamaguchi uses different coefficient assumptions and a different solution concept.
+
+[Truncations.lean](Entropy/Truncations.lean) gives a way to check the criterion through approximation. Suppose $K_n$ pass the test individually and converge to $K$ in $L^2(0,T)$ for every finite $T>0$.
+
+* If $K$ fails the test, then $I(K_n)\to+\infty$. Indeed, local $L^2$ convergence gives pointwise convergence of the curves $x\mapsto\sqrt{E_n(e^{-x^2})}$. A bounded subsequence of integrals would imply integrability of the limit by Fatou's lemma.
+* If also $|K_n(t)|\le |K(t)|$ for all $t>0$, the converse follows from domination. Under the model assumptions above, the full system for $K$ is well posed if and only if $\sup_n I(K_n)<\infty$.
+
+Take the first $n+1$ atoms of $K_*$ to obtain $K_n$. Each truncated equation is well posed, $K_n\to K_*$ in local $L^2$, and $J(K_*-K_n)\to0$. Even $E_n(h)\log(1/h)\to0$ **uniformly in $n$**. Nevertheless $I(K_n)\to+\infty$ and the limiting volatility equation has no continuous solution. This example concerns solvability of the limiting equation. It makes no claim about convergence of the solution processes.
 
 ## Context and attribution
 
