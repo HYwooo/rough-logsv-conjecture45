@@ -71,3 +71,6 @@ name = "RoughLogSVSingularResolventVersion"
 
 [[lean_lib]]
 name = "RoughLogSVSingularFinal"
+
+[[lean_lib]]
+name = "RoughLogSVContinuity"
