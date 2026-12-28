@@ -2,7 +2,7 @@
 
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/HYwooo/rough-logsv-conjecture45/lean.yml?style=flat-square&logo=github)](https://github.com/HYwooo/rough-logsv-conjecture45/actions/workflows/lean.yml)
 
-**Author:** Huayang WU  *(with drafting and formalization assistance from Google Gemini 4 Neon, OpenAI GPT-6.3-Astra, and Deepseek-v4.1-flash-1214)*  
+**Author:** Huayang WU  *(with drafting and formalization assistance from Google Gemini 4 Neon, OpenAI GPT-6.3 Astra, and Deepseek-v4.1-flash-1214)*  
 **Paper PDF:** [`paper/RoughLogSV_Conjecture45.pdf`](paper/RoughLogSV_Conjecture45.pdf) ([中文版 PDF](paper/RoughLogSV_Conjecture45_zh.pdf))  
 **Typst Source:** [`paper/rough_logsv_conjecture_4_5.typ`](paper/rough_logsv_conjecture_4_5.typ) & [`paper/bibliography.bib`](paper/bibliography.bib)  
 **Lean 4 Scope:** [`RoughLogSVConjecture45.lean`](RoughLogSVConjecture45.lean) and companion modules (Lean `v4.36.0`, Mathlib `v4.36.0`, MathFinLib `d8ce8e5`, zero `sorry`) formalize the deterministic real-analysis bounds, the stochastic-calculus reduction, and Conjecture 4.5 for the concrete fractional model in both regimes `H < 1/2` and `H = 1/2` (`RoughLogSVSingularFinal.conjecture_4_5_all`), under the model's standing assumption that a continuous non-negative Volterra solution exists. No `RoughVolterraBridge` or auxiliary stochastic-calculus hypothesis remains.
