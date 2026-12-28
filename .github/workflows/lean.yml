@@ -5,25 +5,108 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  lean:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+
+      - name: Build default targets
+        uses: leanprover/lean-action@v1
         with:
-          build-args: ""
-      - name: Audit axioms
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: true
+          axiom-audit: true
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+          axiom-audit-root: RoughLogSVConjecture45
+
+      - name: Build continuity target
+        run: lake build RoughLogSVContinuity
+
+      - name: Audit axioms of main and continuity results
+        shell: bash
         run: |
-          lake env lean --stdin <<'EOF'
+          set -euo pipefail
+          out=$(mktemp)
+          trap 'rm -f "$out"' EXIT
+          lake env lean --stdin >"$out" <<'EOF'
           import RoughLogSVConjecture45
           import RoughLogSVClassical
           import RoughLogSVSingularFinal
+          import RoughLogSVContinuity
           #print axioms RoughLogSVConjecture45.conjecture_4_5
           #print axioms RoughLogSVConjecture45.general_kernel_theorem_3
           #print axioms RoughLogSVConjecture45.GeneralKernelParams.I₀_pos
           #print axioms RoughLogSVConjecture45.GeneralKernelParams.tail_le
+          #print axioms RoughLogSVConjecture45.GeneralKernelParams.tail_le_delta
           #print axioms RoughLogSVClassical.conjecture_4_5_classical
           #print axioms RoughLogSVSingularFinal.conjecture_4_5_all
+          #print axioms Entropy.continuous_iff_integral
+          #print axioms Entropy.equation_one_iff_integral
+          #print axioms Entropy.integral_stronger
+          #print axioms Entropy.log_iff
+          #print axioms Entropy.gap
+          #print axioms Entropy.Example.counterexample
+          #print axioms Entropy.realized
           EOF
+          cat "$out"
+          python3 - "$out" <<'PY'
+          import re
+          import sys
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = 0
+          for line in open(sys.argv[1], encoding="utf-8"):
+              m = re.search(r"depends on axioms: \[([^\]]*)\]", line)
+              if m:
+                  seen += 1
+                  names = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  bad = names - allowed
+                  if bad:
+                      print(f"Disallowed axioms in {line.strip()}: {sorted(bad)}", file=sys.stderr)
+                      sys.exit(1)
+              elif "does not depend on any axioms" in line:
+                  seen += 1
+              elif "depends on axioms" in line:
+                  print(f"Unrecognized axiom line: {line.strip()}", file=sys.stderr)
+                  sys.exit(1)
+          if seen == 0:
+              print("No axiom audit lines found", file=sys.stderr)
+              sys.exit(1)
+          print(f"Axiom audit passed for {seen} declarations.")
+          PY
+
+  docs-typst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Install Chinese fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: Compile English paper
+        working-directory: paper
+        run: typst compile rough_logsv_conjecture_4_5.typ RoughLogSV_Conjecture45.pdf
+
+      - name: Compile Chinese paper
+        working-directory: paper
+        run: typst compile rough_logsv_conjecture_4_5_zh.typ RoughLogSV_Conjecture45_zh.pdf
