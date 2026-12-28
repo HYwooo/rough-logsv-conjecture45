@@ -116,7 +116,7 @@ $ <eq:kernel>
 
 *证明。* 必要性（$kappa_2 >= beta$）由定理 1 在上述全部参数下给出。对于充分性（$kappa_2 >= beta$），#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 在其基本设定 $epsilon.alt > 0$ 下对所有 $H in (0, 1\/2]$ 与 $kappa_1 >= 0$ 证明了该结论（其适定性依据 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 仅要求 $c_0 = kappa_1 theta >= 0$ 与 $theta.alt >= 0$；在 $H = 1\/2$ 处亦参见 #cite(<sepp2023lognormal>, form: "prose", supplement: [Theorem 3.7])）。在边界 $epsilon.alt = 0$ 处：若 $beta != 0$，则 $theta.alt = abs(beta) > 0$，#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 的证明原封不动适用；若 $beta = epsilon.alt = 0$，则 $theta.alt = 0$，由 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 知 $sigma$ 为 $[0, T]$ 上的确定性有界函数，故 $S$ 亦为真 $QQ$-鞅。 #h(1fr) $square$
 
-*注（严格正性、初始波动率退化与边界漂移假设）。* 定理 1 并不依赖 $sigma_t$ 的严格正性（#cite(<sepp2026rough>, form: "prose", supplement: [Conjecture 2.3])），仅要求 $sigma_t >= 0$ a.s.，而这一性质已由 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 建立。需要指出的是，当 $sigma_0 = kappa_1 = 0$（即 $c_0 = 0$）时，平凡解 $sigma equiv 0$ 与 $S equiv S_0$ 在 $beta > kappa_2$ 时仍为真鞅，说明 $sigma_0 > 0$ 与 $c_0 > 0$ 不能同时省略。反之，由于 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 本身允许 $sigma_0 >= 0$，在 $sigma_0 = 0$ 且 $c_0 = kappa_1 theta > 0$ 下同样存在唯一的连续全局非负强解；此时只要在 @eq:exp-lower 与 @eq:general-exp-lower 中保留正常数项 $(c_0 T^3) \/ 3 > 0$，并同步调整端点尾项阈值，即可导出同样矛盾：在分数阶证明中应把 $(c_0 T^3) \/ 3$ 加回 @eq:final-bound 右端，并取 $M$ 使端点尾项小于 $(c_0 T^3) \/ 3$；在一般核证明中则用总正主项 $P := sigma_0 I_0(T) + (c_0 T^3) \/ 3$ 选取 $delta$。此外，条件 $c_0 >= 0$ 仅为行文便利而非本质限制。若当 $c_0 < 0$ 时存在连续非负解且 $EE_QQ [S_T] = S_0$，则由上鞅性质对所有 $t in (0, T]$ 均有 $EE_QQ [S_t] = S_0$。由于对任意 $alpha in (1\/2, 1]$ 都有 $3 - alpha < 3$，取充分小的 $t in (0, T]$ 即可保证 $2 sigma_0 t^(3 - alpha) \/ Gamma(4 - alpha) + c_0 t^3 \/ 3 > 0$，进而在 $[0, t]$ 上沿用同一证明即可导出矛盾。
+*注（严格正性、初始波动率退化与边界漂移假设）。* 定理 1 并不依赖 $sigma_t$ 的严格正性（#cite(<sepp2026rough>, form: "prose", supplement: [Conjecture 2.3])），仅要求 $sigma_t >= 0$ a.s.，而这一性质已由 #cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 建立。需要指出的是，当 $sigma_0 = kappa_1 = 0$（即 $c_0 = 0$）时，平凡解 $sigma equiv 0$ 与 $S equiv S_0$ 在 $beta > kappa_2$ 时仍为真鞅，说明 $sigma_0 > 0$ 与 $c_0 > 0$ 不能同时省略。反之，#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 2.2]) 本身允许 $sigma_0 >= 0$，因此在 $sigma_0 = 0$ 且 $c_0 = kappa_1 theta > 0$ 时仍存在唯一的连续全局非负强解。此时在 @eq:exp-lower 与 @eq:general-exp-lower 中保留正常数项 $(c_0 T^3) \/ 3 > 0$，并相应调整端点尾项阈值，即可得到同样的矛盾。具体地，分数阶证明应把 $(c_0 T^3) \/ 3$ 加回 @eq:final-bound 右端，并取 $M$ 使端点尾项小于 $(c_0 T^3) \/ 3$；一般核证明则用总正主项 $P := sigma_0 I_0(T) + (c_0 T^3) \/ 3$ 选取 $delta$。此外，条件 $c_0 >= 0$ 仅为行文便利而非本质限制。若当 $c_0 < 0$ 时存在连续非负解且 $EE_QQ [S_T] = S_0$，则由上鞅性质对所有 $t in (0, T]$ 均有 $EE_QQ [S_t] = S_0$。由于对任意 $alpha in (1\/2, 1]$ 都有 $3 - alpha < 3$，取充分小的 $t in (0, T]$ 即可保证 $2 sigma_0 t^(3 - alpha) \/ Gamma(4 - alpha) + c_0 t^3 \/ 3 > 0$，进而在 $[0, t]$ 上沿用同一证明即可导出矛盾。
 
 = 定理 1 的证明
 
@@ -128,7 +128,7 @@ $ <eq:kernel>
 $
   hat(B)_t := W_t^sigma - (beta / theta.alt) integral_0^t sigma_s dif s, quad t in [0, T],
 $
-为标准 $hat(QQ)$-布朗运动。对每个固定的 $t in [0, T]$，由 $sigma$ 连续性与 $K in L^2([0, T])$ 可得 $integral_0^t K(t-s)^2 sigma_s^2 dif s < infinity$ $QQ$-a.s.；经停时 $tau_n := inf{ u in [0, T] : sigma_u >= n } and T$ 局部化后，Girsanov 定理及等价测度变换下随机积分的不变性保证该 Volterra 方程对每个固定的 $t in [0, T]$ 几乎必然保持漂移修正关系。取随机卷积的联合可测版本，由 Tonelli 定理可把这一逐时恒等式提升为对 Lebesgue-a.e. $t in [0, T]$ 几乎必然成立；该逐轨同时恒等式由下文第二步的连续性与局部化论证明确给出。于是 $hat(sigma)$ 在 $[0, T]$ 上是 $hat(QQ)$-a.s. 连续、有限的非负过程，并且对每个固定时刻满足
+为标准 $hat(QQ)$-布朗运动。对每个固定的 $t in [0, T]$，由 $sigma$ 连续性与 $K in L^2([0, T])$ 可得 $integral_0^t K(t-s)^2 sigma_s^2 dif s < infinity$ $QQ$-a.s.；经停时 $tau_n := inf{ u in [0, T] : sigma_u >= n } and T$ 局部化后，Girsanov 定理及等价测度变换下随机积分的不变性保证该 Volterra 方程对每个固定的 $t in [0, T]$ 几乎必然保持漂移修正关系。取随机卷积的联合可测版本。由 Tonelli 定理，该恒等式对 Lebesgue-a.e. $t in [0, T]$ 几乎必然成立；下文第二步再用连续性与局部化论证，把这类几乎处处成立的恒等式提升为所需的逐轨同时结论。于是 $hat(sigma)$ 在 $[0, T]$ 上是 $hat(QQ)$-a.s. 连续、有限的非负过程，并且对每个固定时刻满足
 $
   hat(sigma)_t = sigma_0 + integral_0^t K(t-s) [ c_0 + c_1 hat(sigma)_s + q hat(sigma)_s^2 ] dif s + integral_0^t K(t-s) theta.alt hat(sigma)_s dif hat(B)_s.
 $
@@ -137,7 +137,7 @@ $
 $
   (dif hat(QQ)_M) / (dif hat(QQ)) bar_(cal(F)_T) := exp( M hat(B)_T - 1/2 M^2 T ).
 $
-因为 $M$ 为确定性常数，Novikov 条件自动成立，故 $hat(QQ)_M$ 是与 $QQ$ 在 $cal(F)_T$ 上等价的概率测度，且 $hat(B)_t^M := hat(B)_t - M t$ 为标准 $hat(QQ)_M$-布朗运动。由同样的局部化论证与等价测度变换下随机积分的不变性，对每个固定的 $t in [0, T]$，同一连续非负过程 $hat(sigma)$ 在 $hat(QQ)_M$ 下几乎必然满足
+因为 $M$ 为确定性常数，Novikov 条件自动成立，故 $hat(QQ)_M$ 是与 $QQ$ 在 $cal(F)_T$ 上等价的概率测度，且 $hat(B)_t^M := hat(B)_t - M t$ 为标准 $hat(QQ)_M$-布朗运动。同样的局部化与测度变换下随机积分不变性论证表明：对每个固定的 $t in [0, T]$，连续非负过程 $hat(sigma)$ 在 $hat(QQ)_M$ 下几乎必然满足
 $
   hat(sigma)_t = sigma_0 + integral_0^t K(t-s) [ c_0 + A_M hat(sigma)_s + q hat(sigma)_s^2 ] dif s + integral_0^t K(t-s) theta.alt hat(sigma)_s dif hat(B)_s^M, quad t in [0, T].
 $ <eq:tilted>
@@ -295,7 +295,7 @@ $
   -lambda cal(M)_T - 1/2 lambda^2 chevron.l cal(M) chevron.r_T >= lambda [ & sigma_0 I_0(T) + (c_0 T^3) / 3 + integral_0^T ( q / 2 (T - u)^2 hat(sigma)_u^2 \
     & + (A_M (T - u)^2 - W_2(u)) hat(sigma)_u ) dif u ].
 $ <eq:general-exp-lower>
-令 $P := sigma_0 I_0(T) + (c_0 T^3) \/ 3 > 0$（当 $sigma_0 = 0$ 时使用假设 $c_0 > 0$）。由 (iii)，取充分小的 $delta in (0, T)$ 使 $"Tail"(delta) <= P \/ 2$；再由 (ii) 及 $theta.alt >= beta > 0$，取充分大的 $M > 0$ 使 $A_M >= max{1, B(delta)}$。将区间分解为 $[0, T] = [0, T - delta] union [T - delta, T]$：
+令 $P := sigma_0 I_0(T) + (c_0 T^3) \/ 3 > 0$（当 $sigma_0 = 0$ 时使用假设 $c_0 > 0$）。由 (iii) 可取充分小的 $delta in (0, T)$，使 $"Tail"(delta) <= P \/ 2$；再由 (ii) 及 $theta.alt >= beta > 0$，取充分大的 $M > 0$，使 $A_M >= max{1, B(delta)}$。将区间分解为 $[0, T] = [0, T - delta] union [T - delta, T]$：
 - 在 $[0, T - delta]$ 上，$A_M (T - u)^2 - W_2(u) >= (B(delta) - W_2(u) \/ (T - u)^2)(T - u)^2 >= 0$，故整个被积函数非负，可直接舍去。
 - 在 $[T - delta, T]$ 上，舍去 $A_M (T - u)^2 hat(sigma)_u >= 0$ 并对 $x = hat(sigma)_u$ 逐点配方，得
   $
@@ -303,7 +303,7 @@ $ <eq:general-exp-lower>
   $
   其在 $[T - delta, T]$ 上的积分恰为 $-"Tail"(delta)$。
 
-保留正项 $(c_0 T^3) \/ 3$ 并代入上述两个估计及 @eq:general-exp-lower 即得
+保留正项 $(c_0 T^3) \/ 3$，将上述两个估计代入 @eq:general-exp-lower，即得
 $
   -lambda cal(M)_T - 1/2 lambda^2 chevron.l cal(M) chevron.r_T >= lambda ( P - "Tail"(delta) ) >= 1/2 lambda P =: epsilon.alt_0 > 0, quad hat(QQ)_M"-a.s."
 $
@@ -392,7 +392,7 @@ $
 ) <tbl:comparison>
 
 *方法边界。* 尽管定理 3 跨越了 $K(0) < infinity$ 的障碍并统一了光滑与奇异完全单调核，该方法仍具有两条清晰的结构边界：
-1. *第一类预解核的符号*：一致界 @eq:W2-uniform 以及主区间 $[0, T - delta]$ 上被积函数的非负性均依赖 $L >= 0$（对全体完全单调核恒成立）与 $hat(sigma)_u >= 0$。对于第一类预解核变号的振荡或非完全单调核，$W_2(s)$ 可能取负值，此时 $[0, T - delta]$ 上的逐点比较不能原样保留。这是当前检验函数论证的局限，并不表示无法推广：用 $L$ 的全变差仍可控制端点尾项，但要在主区间获得逐点下界还需额外的支配条件；本文不展开这一推广。
+1. *第一类预解核的符号*：一致界 @eq:W2-uniform 以及主区间 $[0, T - delta]$ 上被积函数的非负性均依赖 $L >= 0$（对全体完全单调核恒成立）与 $hat(sigma)_u >= 0$。对于第一类预解核变号的振荡或非完全单调核，$W_2(s)$ 可能取负值，此时 $[0, T - delta]$ 上的逐点比较不能原样保留。这是当前检验函数论证的局限。用 $L$ 的全变差仍可控制端点尾项，但要在主区间得到逐点下界，还需要额外的支配条件；本文不展开这一推广。
 2. *漂移与扩散的增长阶平衡*：将 $(1\/2) lambda^2 chevron.l cal(M) chevron.r_T$ 吸收进 $(q\/2) integral_0^T (T - u)^2 hat(sigma)_u^2 dif u$，关键在于份额测度下的二次漂移 $+q hat(sigma)^2$ 与二次变差阶数 $theta.alt^2 hat(sigma)^2$ 相匹配。若波动率扩散项随 $sigma$ 的增长严格快于倾斜后漂移项的平方根，则需引入其他类型的检验函数或局部化估计。
 
 == 数值算例
