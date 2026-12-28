@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Lean source hygiene
+        run: python3 scripts/check_lean_hygiene.py
+
       - name: Restore Lake cache
         uses: actions/cache@v4
         with:

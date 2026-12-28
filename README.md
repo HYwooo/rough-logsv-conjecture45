@@ -197,6 +197,7 @@ Consequently, this repository's Lean development cannot be dropped into `proofs/
 ├── RoughLogSVContinuity.lean
 ├── RoughLogSVContinuity/
 ├── scripts/
+│   ├── check_lean_hygiene.py
 │   └── generate_figures.py
 └── paper/
     ├── RoughLogSV_Conjecture45.pdf
