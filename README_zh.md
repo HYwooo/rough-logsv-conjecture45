@@ -117,9 +117,11 @@ $$
 ### Corollary 4 的可选连续性判据
 
 [`RoughLogSVContinuity`](RoughLogSVContinuity/README.md)（由 Wei Wang 贡献）研究 Corollary 4 在严格局部鞅情形下的连续解假设。对非零完全单调核 $`K \in L^2_{\mathrm{loc}}`$，令
+
 $$
 I(K)=\int_1^\infty \sqrt{\int_0^{e^{-x^2}}K(s)^2\,\mathrm{d}s}\,\mathrm{d}x.
 $$
+
 在连续双分量布朗噪声、$`\mathcal F_0`$ 中的零测集，以及 $`\sigma_0,\theta>0`$、$`\kappa_1,\kappa_2,\varepsilon\ge0`$、$`\beta>\kappa_2`$ 的条件下，波动率方程存在全局连续适应解，当且仅当 $`I(K)<\infty`$（`Entropy.continuous_iff_integral`）。加入价格方程、$`B(0)=0`$ 与 $`S_0>0`$ 后，完整系统适定，当且仅当 $`I(K)<\infty`$（`Entropy.equation_one_iff_integral`），并且此时波动率非负、价格为正、轨道唯一，且 $`\mathbb E[S_T]<S_0`$。
 
 对数条件 $`\int_0^h K(s)^2\,\mathrm{d}s \log(1/h)\to0`$ 必要但不充分：存在显式的完全单调核满足该条件，却仍没有连续解，即使 $`\varepsilon=0`$ 也是如此。此外还有适定的核不落在任何正幂界内，也不属于任何 $`L^q(0,1)`$（$`q>2`$）。

@@ -113,9 +113,11 @@ The companion modules formalize the remaining analytic bridges:
 ### Optional continuity criterion for Corollary 4
 
 [`RoughLogSVContinuity`](RoughLogSVContinuity/README.md) (contributions by Wei Wang) studies the continuous-solution assumption in Corollary 4 in the strict local martingale regime. For a non-zero completely monotone kernel $`K \in L^2_{\mathrm{loc}}`$, put
+
 $$
 I(K)=\int_1^\infty \sqrt{\int_0^{e^{-x^2}}K(s)^2\,\mathrm{d}s}\,\mathrm{d}x.
 $$
+
 With continuous two-component Brownian noise, null sets in $`\mathcal F_0`$, and $`\sigma_0,\theta>0`$, $`\kappa_1,\kappa_2,\varepsilon\ge0`$, $`\beta>\kappa_2`$, the volatility equation has a global continuous adapted solution iff $`I(K)<\infty`$ (`Entropy.continuous_iff_integral`). Adding the price equation, $`B(0)=0`$, and $`S_0>0`$, the full system is well posed iff $`I(K)<\infty`$ (`Entropy.equation_one_iff_integral`), with non-negative volatility, positive price, pathwise uniqueness, and $`\mathbb E[S_T]<S_0`$.
 
 The logarithmic condition $`\int_0^h K(s)^2\,\mathrm{d}s \log(1/h)\to0`$ is necessary but not sufficient: an explicit completely monotone kernel satisfies it and still has no continuous solution, even when $`\varepsilon=0`$. There are also well-posed kernels outside all positive power bounds and outside every $`L^q(0,1)`$ with $`q>2`$.
