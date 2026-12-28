@@ -103,7 +103,13 @@ The companion modules formalize the remaining analytic bridges:
 
 **Formalization boundary.** The model `RoughVolterraModel` includes the paper's assumption that a continuous non-negative solution of the Volterra equation exists. Lean proves `conjecture_4_5_all` for every such model without bridge parameters, but global existence, uniqueness, and non-negativity of the solution are not proved in Lean. The general completely monotone-kernel theorem `general_kernel_theorem_3` remains conditional on the abstract `GeneralVolterraMartingaleInterface`, and the Gripenberg first-kind resolvent existence theorem is not formalized.
 
+### Optional continuity criterion for Corollary 4
+
+[Wei Wang's extension](RoughLogSVContinuity/README.md) characterizes when Equation (1) has a global continuous adapted solution for a nonzero completely monotone kernel in the strict local martingale regime. It gives an explicit counterexample to the weaker logarithmic test. Run `lake build RoughLogSVContinuity` to check the separate proof target.
+
 ### Limitations and Future Directions
+
+The following limitations concern the original proof targets. The optional extension above treats existence and nonnegativity in its stated parameter range.
 
 - **Model existence and positivity.** MathFinLib's `exists_isVolterraSolution_of_isLipschitzCoeff` covers globally Lipschitz coefficients. The paper's drift `(κ₁ + κ₂ x)(θ − x)` is quadratic when `κ₂ > 0`, and the fractional kernel is singular when `H < 1/2`. A zero-model-assumption version requires local-Lipschitz truncation, stopping or no-explosion estimates, and a positivity argument, followed by an assembly `∀ p : ModelParams, ∃ M : RoughVolterraModel p`. This is the main formalization gap.
 - **General completely monotone kernels.** The first-kind resolvent existence and uniqueness theorem of Gripenberg–Londen–Staffans is cited in the paper but not formalized. Proving it and constructing the corresponding concrete stochastic model would replace `GeneralVolterraMartingaleInterface`.
