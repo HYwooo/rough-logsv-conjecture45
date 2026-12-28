@@ -18,8 +18,12 @@ jobs:
         run: |
           lake env lean --stdin <<'EOF'
           import RoughLogSVConjecture45
+          import RoughLogSVClassical
+          import RoughLogSVSingularFinal
           #print axioms RoughLogSVConjecture45.conjecture_4_5
           #print axioms RoughLogSVConjecture45.general_kernel_theorem_3
           #print axioms RoughLogSVConjecture45.GeneralKernelParams.I₀_pos
           #print axioms RoughLogSVConjecture45.GeneralKernelParams.tail_le
+          #print axioms RoughLogSVClassical.conjecture_4_5_classical
+          #print axioms RoughLogSVSingularFinal.conjecture_4_5_all
           EOF

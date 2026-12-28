@@ -1,6 +1,6 @@
 name = "RoughLogSVConjecture45"
 version = "0.1.0"
-defaultTargets = ["RoughLogSVConjecture45", "RoughLogSVStochastic", "RoughLogSVInvariance", "RoughLogSVAssembly", "RoughLogSVGirsanov", "RoughLogSVResolvent", "RoughLogSVStep2", "RoughLogSVModel", "RoughLogSVItoShift", "RoughLogSVClassical"]
+defaultTargets = ["RoughLogSVConjecture45", "RoughLogSVStochastic", "RoughLogSVInvariance", "RoughLogSVAssembly", "RoughLogSVGirsanov", "RoughLogSVResolvent", "RoughLogSVStep2", "RoughLogSVModel", "RoughLogSVItoShift", "RoughLogSVClassical", "RoughLogSVSingularFubini", "RoughLogSVSingularShift", "RoughLogSVSingularBridge", "RoughLogSVSingularNoSimultaneous", "RoughLogSVSingularConvolvedMeasurable", "RoughLogSVSingularConvolution", "RoughLogSVConvolvedVersion", "RoughLogSVSingularVersionNoSim", "RoughLogSVSingularResolventVersion", "RoughLogSVSingularFinal"]
 
 [[require]]
 name = "mathlib"
@@ -41,3 +41,33 @@ name = "RoughLogSVItoShift"
 
 [[lean_lib]]
 name = "RoughLogSVClassical"
+
+[[lean_lib]]
+name = "RoughLogSVSingularFubini"
+
+[[lean_lib]]
+name = "RoughLogSVSingularShift"
+
+[[lean_lib]]
+name = "RoughLogSVSingularBridge"
+
+[[lean_lib]]
+name = "RoughLogSVSingularNoSimultaneous"
+
+[[lean_lib]]
+name = "RoughLogSVSingularConvolvedMeasurable"
+
+[[lean_lib]]
+name = "RoughLogSVSingularConvolution"
+
+[[lean_lib]]
+name = "RoughLogSVConvolvedVersion"
+
+[[lean_lib]]
+name = "RoughLogSVSingularVersionNoSim"
+
+[[lean_lib]]
+name = "RoughLogSVSingularResolventVersion"
+
+[[lean_lib]]
+name = "RoughLogSVSingularFinal"
