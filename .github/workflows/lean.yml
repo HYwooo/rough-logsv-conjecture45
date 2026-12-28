@@ -56,8 +56,8 @@ jobs:
           trap 'rm -f "$out"' EXIT
           lake env lean --stdin >"$out" <<'EOF'
           import RoughLogSVConjecture45
-          import RoughLogSVClassical
-          import RoughLogSVSingularFinal
+          import RoughLogSV.Classical
+          import RoughLogSV.Singular.Final
           import RoughLogSVContinuity
           #print axioms RoughLogSVConjecture45.conjecture_4_5
           #print axioms RoughLogSVConjecture45.general_kernel_theorem_3
