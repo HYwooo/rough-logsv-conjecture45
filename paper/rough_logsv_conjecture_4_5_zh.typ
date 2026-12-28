@@ -57,7 +57,7 @@
     Wei WANG（University of Macau，`weiwanalog[at]gmail.com`）
   ]
   #v(0.4em)
-  #text(size: 9.5pt, fill: luma(80))[2026 年 12 月 28 日]
+  #text(size: 9.5pt, fill: luma(80))[2026 年 11 月 27 日]
 ]
 
 #v(0.6em)
