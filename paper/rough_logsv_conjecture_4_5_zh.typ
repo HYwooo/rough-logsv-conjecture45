@@ -70,7 +70,7 @@
   radius: 3pt,
 )[
   #set text(size: 9.5pt)
-  *摘要：* 本文完整证明了 Sepp 与 Rakhmonov（2026）关于带 Riemann--Liouville 分数阶核 $K(t) = t^(H-1\/2)\/Gamma(H+1\/2)$ 的粗糙对数正态随机波动率模型鞅性必要条件的猜想 4.5，即二次阻尼阈值 $kappa_2 >= beta$ 是资产价格成为真鞅的必要条件。通过将二次检验函数 $phi(u) = (T-u)^2$ 与核函数 $K$ 的第一类预解核配对，结合常漂移 Cameron--Martin 测度变换以及吸收二次变差的 Doléans--Dade 指数上鞅，我们证明：只要 $beta > kappa_2$ 且 $H in (0, 1\/2]$，对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。该证明绕开了微分 Feller 检验在 $K(0) = infinity$ 处的奇性障碍，不需要对波动率施加严格正性、矩条件或 $L log L$ 可积性假设，并由同一论证统一推得 $H = 1\/2$ 时的经典扩散情形（Sepp 与 Rakhmonov，2023，定理 3.7）。进一步地，我们将该方法推广为适用于全体非零完全单调 $L^2$ 核（涵盖 Gamma 缓和幂律核、有限与无限指数混合核以及平移幂律核）的一般性定理，并将其适用范围与微分及 Markov 型爆炸判据作了系统对比。
+  *摘要：* 本文完整证明了 Sepp 与 Rakhmonov（2026）关于带 Riemann--Liouville 分数阶核 $K(t) = t^(H-1\/2)\/Gamma(H+1\/2)$ 的粗糙对数正态随机波动率模型鞅性必要条件的猜想 4.5，即二次阻尼阈值 $kappa_2 >= beta$ 是资产价格成为真鞅的必要条件。通过将二次检验函数 $phi(u) = (T-u)^2$ 与核函数 $K$ 的第一类预解核配对，结合常漂移 Cameron--Martin 测度变换以及吸收二次变差的 Doléans--Dade 指数上鞅，我们证明：只要 $beta > kappa_2$ 且 $H in (0, 1\/2]$，对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。该证明绕开了微分 Feller 检验在 $K(0) = infinity$ 处的奇性障碍，不需要对波动率施加严格正性、矩条件或 $L log L$ 可积性假设，并由同一论证统一推得 $H = 1\/2$ 时的经典扩散情形（Sepp 与 Rakhmonov，2023，定理 3.7）。进一步地，在方程存在连续全局非负解的前提下，我们将该方法推广为适用于全体非零完全单调 $L^2$ 核（涵盖 Gamma 缓和幂律核、有限与无限指数混合核以及平移幂律核）的一般性定理，并将其适用范围与微分及 Markov 型爆炸判据作了系统对比。
 
   #v(0.35em)
   *关键词：* 粗糙波动率；随机 Volterra 方程；严格局部鞅；二次漂移；完全单调核；检验函数法
@@ -93,7 +93,7 @@ $ <eq:kernel>
 
 在正的现货--波动率相关性（$beta > 0$）情形下，衍生品定价的一个关键问题是判定贴现资产价格 $S$ 究竟是真 $QQ$-鞅还是严格局部鞅（即存在金融泡沫）。#cite(<sepp2026rough>, form: "prose", supplement: [Theorem 4.3]) 证明了对于所有 $H in (0, 1\/2]$，条件 $kappa_2 >= beta$ 足以保证 $S$ 在任意有限期限 $[0, T]$ 上为真 $QQ$-鞅。对于光滑的有限指数和核 $K^N (t) = sum_(i=1)^N w_i e^(-x_i t)$（此时 $K^N (0) < infinity$），他们还利用 #cite(<bondi2026feller>, form: "prose") 的微分半鞅分解证明了该条件的必要性 #cite(<sepp2026rough>, supplement: [Proposition 4.4])；另参见 #cite(<guyon2026martingale>, form: "prose")。然而，当 $H < 1\/2$ 时奇异分数阶核满足 $K(0) = infinity$，波动率过程 $sigma_t$ 不再是半鞅，微分 Feller 检验不再适用。因此 #cite(<sepp2026rough>, form: "prose") 将其逆命题作为*猜想 4.5（Conjecture 4.5）*保留：对 $H in (0, 1\/2)$，当 $beta > kappa_2$ 时，是否对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$？
 
-本文证明了猜想 4.5，由同一论证统一涵盖 $H = 1\/2$ 的经典扩散情形 #cite(<sepp2023lognormal>, supplement: [Theorem 3.7])，并进一步建立适用于全体非零完全单调 $L^2$ Volterra 核的一般鞅性必要条件定理。证明结合了以下四个核心步骤：
+本文证明了猜想 4.5，由同一论证统一涵盖 $H = 1\/2$ 的经典扩散情形 #cite(<sepp2023lognormal>, supplement: [Theorem 3.7])，并在方程存在连续全局非负解的前提下，进一步建立适用于全体非零完全单调 $L^2$ Volterra 核的一般鞅性必要条件定理。证明结合了以下四个核心步骤：
 + *计价单位测度归约*：反设 $EE_QQ [S_T] = S_0$，可得等价测度 $hat(QQ) tilde QQ$，使二次漂移项反号为 $+q hat(sigma)_s^2$，其中 $q := beta - kappa_2 > 0$。
 + *常漂移 Cameron--Martin 倾斜*：通过密度 $exp(M hat(B)_T - 1/2 M^2 T)$ 构造倾斜测度 $hat(QQ)_M$，无需支集定理即可将线性漂移系数推移至 $c_1 |-> c_1 + theta.alt M -> +infinity$，从而自然处理任意短期限 $T > 0$ 与任意强的线性均值回归（$c_1 < 0$）。
 + *第一类预解核与二次检验函数*：即使 $K(0) = infinity$，将 $hat(sigma) - sigma_0$ 与第一类预解核 $L$ 作卷积仍可得到连续半鞅 $Z_t = (L * (hat(sigma) - sigma_0))_t$。借鉴 Mitidieri--Pohozaev 检验函数思想 #cite(<mitidieri2001apriori>)，用 $phi(u) = (T - u)^2$ 检验 $dif Z_u$ 可对全体 $H in (0, 1\/2]$ 统一处理，并将负线性项限制在随 $M -> infinity$ 收缩至零的端点边界层 $[T - delta_M, T]$ 内。
@@ -243,7 +243,7 @@ $
 
 = 一般完全单调核
 
-定理 1 的证明并不依赖 Riemann--Liouville 核的幂律代数结构。二次检验函数机制可无条件推广至任意存在非负有限第一类预解核的 Volterra 核 $K in L^2([0, T])$，从而涵盖全体非零完全单调 $L^2$ 核。
+定理 1 的证明并不依赖 Riemann--Liouville 核的幂律代数结构。在方程存在连续非负解的前提下，二次检验函数机制可推广至任意存在非负有限第一类预解核的 Volterra 核 $K in L^2([0, T])$，从而涵盖全体非零完全单调 $L^2$ 核。
 
 对 $[0, T]$ 上任意满足 $L([0, T]) < infinity$ 的非负 Borel 测度 $L$，定义其导出的二次核权重
 $
@@ -309,7 +309,7 @@ $
 $
 两边取指数并在 @eq:fatou 中取期望得 $1 < e^(epsilon.alt_0) <= 1$，矛盾。因此 $EE_QQ [S_T] < S_0$。 #h(1fr) $square$
 
-回顾核函数 $K : (0, infinity) -> [0, infinity)$ 称为*完全单调（completely monotone）*，若其在 $(0, infinity)$ 上 $C^infinity$ 光滑且对所有 $t > 0$ 与 $k >= 0$ 满足 $(-1)^k K^((k))(t) >= 0$。由 #cite(<gripenberg1990volterra>, form: "prose", supplement: [Theorem 5.5.4]) 的经典定理，任意非零完全单调核 $K in L^1_"loc"(RR_+)$ 在任意 $[0, T]$ 上均存在唯一的非负第一类预解核 $L$ 且满足 $L([0, T]) < infinity$。因此定理 3 直接推得：
+回顾核函数 $K : (0, infinity) -> [0, infinity)$ 称为*完全单调（completely monotone）*，若其在 $(0, infinity)$ 上 $C^infinity$ 光滑且对所有 $t > 0$ 与 $k >= 0$ 满足 $(-1)^k K^((k))(t) >= 0$。由 #cite(<gripenberg1990volterra>, form: "prose", supplement: [Theorem 5.5.4]) 的经典定理，任意非零完全单调核 $K in L^1_"loc"(RR_+)$ 在任意 $[0, T]$ 上均存在唯一的非负第一类预解核 $L$ 且满足 $L([0, T]) < infinity$。因此，在方程存在连续全局非负解时，定理 3 直接推得：
 
 #thmblock("推论 4（全体非零完全单调 L² 核）")[
   设 $K in L^2_"loc"(RR_+)$ 为任意非零完全单调核，并设 @eq:model 存在连续全局非负解 $(S, sigma)$，满足 $S_0 > 0$、$sigma_0 > 0$、$theta > 0$、$kappa_1 >= 0$、$kappa_2 >= 0$、$epsilon.alt >= 0$ 及 $beta > kappa_2$。则对任意 $T > 0$ 均有 $EE_QQ [S_T] < S_0$。
@@ -351,7 +351,7 @@ $
 $
   integral.double_([0, infinity)^2) 1 / (1 + x + y) mu(dif x) mu(dif y) < infinity,
 $ <eq:bernstein-L2>
-而更易检验的单重积分条件 $integral_([0, infinity)) (1 + x)^(-1\/2) mu(dif x) < infinity$ 是其充分条件（因 $1 + x + y >= sqrt((1 + x)(1 + y))$）。只要 @eq:bernstein-L2 成立，推论 4 即直接适用：
+而更易检验的单重积分条件 $integral_([0, infinity)) (1 + x)^(-1\/2) mu(dif x) < infinity$ 是其充分条件（因 $1 + x + y >= sqrt((1 + x)(1 + y))$）。只要 @eq:bernstein-L2 成立且 @eq:model 存在连续全局非负解，推论 4 即直接适用：
 - *有限指数和核（Markov 升维近似）*：取 $mu = sum_(i=1)^N w_i delta_(x_i)$（$w_i > 0, x_i >= 0$）即得 $K^N (t) = sum_(i=1)^N w_i e^(-x_i t)$。以单因子指数核 $K(t) = w e^(-x t)$ 为例，其第一类预解核具有显式公式 $L(dif r) = w^(-1) delta_0(dif r) + (x \/ w) dif r$，由此算得
   $
     W_2(s) = (2 (T - s) + x (T - s)^2) / w, quad I_0(T) = T^2 / w + (x T^3) / (3 w),
@@ -360,14 +360,14 @@ $ <eq:bernstein-L2>
   $
     "Tail"(delta_M) = 1 / (2 q w^2) ( 4 delta_M + 2 x delta_M^2 + (x^2 delta_M^3) / 3 ).
   $
-  对一般 $N >= 1$，推论 4 无需借助高维 Itô 扩散爆炸检验即可直接涵盖 #cite(<sepp2026rough>, form: "prose", supplement: [Proposition 4.4])。
-- *无限混合与多尺度粗糙核*：只要 $mu([0, infinity)) = infinity$ 且满足 @eq:bernstein-L2（例如 $integral_([0, infinity)) (1 + x)^(-1\/2) mu(dif x) < infinity$），核函数就满足 $K_mu (0) = infinity$ 且 $K_mu in L^2([0, T])$。这涵盖用于同时拟合短期限偏度与长期限期限结构的双尺度分数阶核 $K(t) = w_1 t^(alpha_1 - 1)\/Gamma(alpha_1) + w_2 t^(alpha_2 - 1)\/Gamma(alpha_2)$（$1\/2 < alpha_1 < alpha_2 <= 1, w_1, w_2 > 0$）。即使此时 $L$ 不存在初等闭式表达式，推论 4 仍可无条件给出 $EE_QQ [S_T] < S_0$。
+  对一般 $N >= 1$，在解假设成立时，推论 4 无需借助高维 Itô 扩散爆炸检验即可直接涵盖 #cite(<sepp2026rough>, form: "prose", supplement: [Proposition 4.4])。
+- *无限混合与多尺度粗糙核*：只要 $mu([0, infinity)) = infinity$ 且满足 @eq:bernstein-L2（例如 $integral_([0, infinity)) (1 + x)^(-1\/2) mu(dif x) < infinity$），核函数就满足 $K_mu (0) = infinity$ 且 $K_mu in L^2([0, T])$。这涵盖用于同时拟合短期限偏度与长期限期限结构的双尺度分数阶核 $K(t) = w_1 t^(alpha_1 - 1)\/Gamma(alpha_1) + w_2 t^(alpha_2 - 1)\/Gamma(alpha_2)$（$1\/2 < alpha_1 < alpha_2 <= 1, w_1, w_2 > 0$）。即使此时 $L$ 不存在初等闭式表达式，只要解假设成立，推论 4 仍给出 $EE_QQ [S_T] < S_0$。
 
 *例 3（平移幂律核）。* 正则化幂律核
 $
   K_(alpha, epsilon)(t) := (t + epsilon)^(alpha - 1) = 1 / Gamma(1 - alpha) integral_0^infinity x^(-alpha) e^(-epsilon x) e^(-x t) dif x, quad alpha in (1/2, 1), quad epsilon > 0,
 $
-光滑且完全单调（$K_(alpha, epsilon)(0) = epsilon^(alpha - 1) < infinity$），常被用作粗糙波动率的光滑替代核。推论 4 适用于任意 $epsilon > 0$，并在同一证明框架下自然衔接奇异极限 $epsilon arrow.b 0$（定理 1）。
+光滑且完全单调（$K_(alpha, epsilon)(0) = epsilon^(alpha - 1) < infinity$），常被用作粗糙波动率的光滑替代核。在方程存在连续全局非负解的前提下，推论 4 适用于任意 $epsilon > 0$，并在同一证明框架下自然衔接奇异极限 $epsilon arrow.b 0$（定理 1）。
 
 = 与现有方法的对比及数值算例
 
@@ -386,7 +386,7 @@ $
     [Bondi & Pulido #cite(<bondi2026feller>)], [非奇异核（$K(0) < infinity$，$K in W^(1,1)$）及有限和核 $K^N$], [半鞅 Feller / Khasminskii 检验], [半鞅状态或 $N$ 维 Markov 升维],
     [Guyon et al. #cite(<guyon2026martingale>)], [光滑核（充分性条件允许粗糙核）], [光滑 Volterra SDE 爆炸判据], [光滑核 $K$；增长假设 1.2 在 $kappa_2 > 0$ 时不满足],
     [Sepp & Rakhmonov #cite(<sepp2026rough>, supplement: [Prop. 4.4])], [正权重有限指数和核 $K^N$], [借助 #cite(<bondi2026feller>) 作微分归约], [$K^N (0) < infinity$],
-    [*本文（定理 3 / 推论 4）*], [*全体非零完全单调 $K in L^2$（兼顾 $K(0) < infinity$ 与 $K(0) = infinity$）*], [*第一类预解核 + 二次检验函数 + Cameron--Martin 倾斜 + Doléans--Dade 上鞅*], [*仅需 $sigma_t >= 0$ a.s. 与有限非负 $L >= 0$；无需半鞅、严格正性或 $L log L$*],
+    [*本文（定理 3 / 推论 4）*], [*全体非零完全单调 $K in L^2$（假设方程存在连续全局非负解；兼顾 $K(0) < infinity$ 与 $K(0) = infinity$）*], [*第一类预解核 + 二次检验函数 + Cameron--Martin 倾斜 + Doléans--Dade 上鞅*], [*连续全局非负解；$sigma_t >= 0$ a.s. 与有限非负 $L >= 0$；无需半鞅、严格正性或 $L log L$*],
   ),
   caption: [对数正态 Volterra 随机波动率模型鞅性必要条件（严格局部鞅）判据的对比。]
 ) <tbl:comparison>
@@ -439,14 +439,14 @@ $
     [指数核 $e^(-x t)$], [$x = 20$], [$2.67 times 10^5$], [$7.49 times 10^(-6)$], [$5.33 times 10^(-5)$], [$2.50 times 10^(-5)$], [$+2.84 times 10^(-5)$],
     [指数核 $e^(-x t)$], [$x = 50$], [$2.67 times 10^5$], [$7.49 times 10^(-6)$], [$5.83 times 10^(-5)$], [$2.50 times 10^(-5)$], [$+3.34 times 10^(-5)$],
   ),
-  caption: [定理 3 在 $T = 0.01$ 年（$sigma_0 = 0.5$，$c_1 = -2.0$，$q = 0.6$，$theta.alt = 1.0$）下对 Gamma 核 $K_(0.75, eta)$ 与单因子指数核 $e^(-x t)$ 的显式参数。增大指数衰减会显著扩大主导正项 $"LHS"$，而对窄端点尾项界影响极微。]
+  caption: [在方程存在连续全局非负解的假设下，定理 3 对 $T = 0.01$ 年（$sigma_0 = 0.5$，$c_1 = -2.0$，$q = 0.6$，$theta.alt = 1.0$）及固定 $M$ 值给出的 Gamma 核 $K_(0.75, eta)$ 与单因子指数核 $e^(-x t)$ 的显式参数。在所列基准参数下，增大指数衰减会扩大主导正项 $"LHS"$，而对端点尾项界影响很小；该比较仅对应所展示的参数，不构成一般核参数下的单调性结论（见正文反例）。]
 ) <tbl:general-kernels>
 
-由 @tbl:general-kernels 可见，引入指数阻尼（$eta > 0$ 或 $x > 0$）会为第一类预解核 $L$ 带来一个非负的积分增量项，从而严格增大全局质量 $I_0(T)$（即增大 $"LHS"$），同时对窄边界层 $[T - delta_M, T]$ 仅产生 $O(eta delta_M)$ 阶的高阶影响，进而严格拓宽矛盾净余量。
+由 @tbl:general-kernels 可见，在所列固定基准参数与 $M$ 值下，引入指数阻尼（$eta > 0$ 或 $x > 0$）会为第一类预解核 $L$ 增加一个非负积分项，从而增大全局质量 $I_0(T)$（即增大 $"LHS"$），而端点边界层 $[T - delta_M, T]$ 的长度与尾项界变化很小，故所列各行的矛盾净余量均有所上升。但这只是基准参数下的数值观察，并不能推出关于阻尼参数的一般单调性。例如取 $T = w = q = 1$、$sigma_0 = 2$、$A_M = 4$ 与指数核 $K(t) = e^(-x t)$（即例 2 中 $w = 1$ 的情形），由例 2 的公式有 $I_0(1) = 1 + x\/3$、$delta_M = 2\/(4 - x)$ 与 $"Tail"(delta_M) = 1/2 (4 delta_M + 2 x delta_M^2 + (x^2 delta_M^3)\/3)$，故 $"LHS" = sigma_0 I_0(1) = 2(1 + x\/3)$，净余量为 $2(1 + x\/3) - "Tail"(delta_M)$。当 $x = 0$ 时，$delta_M = 1\/2$，$"LHS" = 2$，$"Tail" = 1$，净余量为 $1$；当 $x = 1$ 时，$delta_M = 2\/3$，$"LHS" = 8\/3$，$"Tail" = 148\/81$，净余量为 $68\/81 < 1$。因此净余量对指数阻尼参数没有一般单调性；@tbl:general-kernels 的比较应理解为仅针对所展示参数的有限计算。
 
 = 局限性与未来方向 <sec:limitations>
 
-*数学范围与待解决的问题。* 本文证明了分数阶核以及全体非零完全单调 $L^2$ 核下猜想 4.5 的必要性方向，未证明一般完全单调核的充分性方向。本文也未涉及 $H < 1\/2$ 时 $sigma_t$ 的几乎必然严格正性（#cite(<sepp2026rough>, form: "prose", supplement: [Conjecture 2.3])）以及 $sigma$ 的平稳分布。定理 3 的证明依赖 $L >= 0$ 和 $hat(sigma)_u >= 0$。对于第一类预解核变号的核函数，以及波动率扩散增长严于倾斜二次漂移平方根尺度的模型，需要其他检验函数或局部化方法。
+*数学范围与待解决的问题。* 本文对分数阶核证明了猜想 4.5 的必要性方向；并在方程存在连续全局非负解的前提下，对全体非零完全单调 $L^2$ 核证明了同一必要性方向。本文未证明一般完全单调核的充分性方向。本文也未涉及 $H < 1\/2$ 时 $sigma_t$ 的几乎必然严格正性（#cite(<sepp2026rough>, form: "prose", supplement: [Conjecture 2.3])）以及 $sigma$ 的平稳分布。定理 3 的证明依赖 $L >= 0$ 和 $hat(sigma)_u >= 0$。对于第一类预解核变号的核函数，以及波动率扩散增长严于倾斜二次漂移平方根尺度的模型，需要其他检验函数或局部化方法。
 
 *形式化方面仍存在的缺口。* 在 Lean 4 中，`conjecture_4_5_all` 已对任意 `M : RoughVolterraModel p` 证明，不依赖 `RoughVolterraBridge` 或其他随机分析参数。模型层面仍保留的输入是 Volterra SDE 存在连续非负解这一假设。二次漂移与奇异核下的全局存在性、唯一性和非负性尚未形式化。MathFinLib 的存在性定理覆盖全局 Lipschitz 系数；二次漂移还需要局部 Lipschitz 截断、停时或无爆炸估计以及正性论证。根目录目标中的定理 3 和推论 4 仍以 `GeneralVolterraMartingaleInterface` 为条件；Gripenberg--Londen--Staffans 第一类预解核定理尚未形式化。在 `RoughLogSVContinuity` 中，定理 3 和推论 4 由给定的解直接证明，并对递减核形式化第一类预解核的存在性；一般变号预解核的唯一性尚未形式化。连续解判据适用于所述 $theta > 0$、$epsilon.alt >= 0$、$beta > kappa_2$ 参数区，不覆盖弱解或时间可积解。推论 2 的充分性部分（包括经典 $H = 1\/2$ 端点）依赖所引文献，没有单独形式化。Lean 的参数结构比论文模型略宽，允许 $theta >= 0$ 且不限制 $epsilon$ 的符号；这些更弱的假设不影响必要性结论。
 
@@ -454,8 +454,22 @@ $
 
 *后续方向。* 后续工作可沿以下四个方向推进。其一，证明二次漂移奇异 Volterra SDE 的全局存在性、唯一性和非负性，并仅由 `ModelParams` 构造 `RoughVolterraModel`。其二，形式化 Gripenberg--Londen--Staffans 预解核定理，并在不依赖抽象接口的情况下实例化一般完全单调核定理。其三，形式化鞅性边界的充分性部分以及定理 1 注记中的零边界延拓。其四，把方法推广到非完全单调核，并用区间算术认证数值基准。
 
+*优先权与版本历史。* 本文初稿的初始提交 `c7079bf` 于 2026 年 11 月 27 日完成，已包含上述四个主要步骤：计价单位测度归约、常漂移 Cameron--Martin 倾斜、第一类预解核与二次检验函数，以及 Doléans--Dade 指数上鞅吸收。根据公开记录，2026 年 12 月 25 日，#link("https://lefttosolve.com")[Left to Solve] 上报告了另一项并行独立完成的 Lean 形式化，其所采用的检验函数与指数估计均与本文不同；该记录尚在审核中，作者未独立检查其内容。本文仍在审阅中；上述时间线仅记录版本沿革，Git 提交时间戳不构成优先权的最终裁定。
+
 *代码公开与 Lean 4 形式化验证。* 本文的 Typst 源码、绘图脚本与 Lean 4 开发（`RoughLogSVConjecture45.lean` 及配套模块；Lean `v4.36.0`、Mathlib `v4.36.0`、MathFinLib `d8ce8e5`）已公开于 #link("https://github.com/HYwooo/rough-logsv-conjecture45")[github.com/HYwooo/rough-logsv-conjecture45]。确定性实分析、Beta/Gamma 积分和测度论估计（Layer 1）以及端到端反证推导（Layer 3）均已在不使用 `sorry` 的前提下通过编译。随机分析部分建立在 MathFinLib 之上：多驱动 Girsanov 变换、局部有界 Volterra 被积函数在等价测度下的不变性、分数阶 Beta 与第一类预解核恒等式、确定性分数阶预解反演、Itô 分部积分和 Doléans--Dade Fatou 界均在配套模块中证明。`RoughLogSV/Model.lean` 给出论文中的随机 Volterra 模型。对奇异情形 `H < 1/2`，`RoughLogSV/Singular/Shift.lean` 证明两种倾斜下的奇异核局部 Itô 比较，`RoughLogSV/Singular/ConvolvedVersion.lean` 构造卷积鞅的联合可测版本，`RoughLogSV/Singular/Convolution.lean` 证明无界的奇异随机 Fubini 恒等式 `stochasticConvolutionIdentityVersion`，`RoughLogSV/Singular/ResolventVersion.lean` 由此导出 `resolventZ` 字段。`RoughLogSV/Singular/Final.lean` 组装完整桥接（`singularBridge`），并证明 `conjecture_4_5_all`，即对所有 `0 < H <= 1/2` 有 `E[S_T]/S_0 < 1`，且不再依赖 `RoughVolterraBridge` 参数；唯一未形式化的模型输入是 Volterra 方程连续非负解的存在性，它和论文一样作为 `RoughVolterraModel` 的假设保留。全部开发文件均无 `sorry`；经 `#print axioms` 审计的主定理只依赖 `[propext, Classical.choice, Quot.sound]`。配套目标 `RoughLogSVContinuity` 形式化了连续解判据、说明对数条件不充分的显式反例，以及由给定解直接推出定理 3 与推论 4 的证明，并形式化加权可积性与受控逼近下的截断判据；其十六个主结果均以同一组允许公理完成审计。`RoughLogSVConjecture45.lean` 中的抽象三层接口保留用于一般核函数陈述。
 
 *致谢与人工智能工具使用说明。* 感谢 Wei Wang 贡献 `RoughLogSVContinuity` 形式化工作。作者使用 Google Gemini 4 Neon #cite(<google2026gemini>)、OpenAI GPT-6.3 Astra #cite(<openai2026gpt63astra>) 和 DeepSeek-V4.1-Flash-1214 #cite(<deepseek2026v41flash>) 辅助证明梳理、Typst 排版及 Lean 4 形式化，在此致谢。
+
+= 附录：连续性判据的证明路线与关键引理
+
+本附录概述配套目标 `RoughLogSVContinuity` 中连续适应解判据的证明路线，完整陈述与声明索引见 `RoughLogSVContinuity/README.md`。设 $K$ 为非零完全单调核，且 $K in L^2(0, T)$ 对所有有限 $T > 0$ 成立；记 $E(h) := integral_0^h K(s)^2 dif s$ 与 $I(K) := integral_1^infinity sqrt(E(e^(-x^2))) dif x$。令二进尺度 $r_n := 2^(-32 times 4^n)$。由 $E$ 的单调性与二进积分比较，`Entropy/IntegralTest.lean` 将条件 $I(K) < infinity$ 等价地化为 $sum_(n >= 0) 2^n sqrt(E(r_n)) < infinity$；`Entropy/EntropySum.lean` 进一步将其与互不相交壳层上的贡献可和性联系起来。
+
+必要性方向：若 $sigma$ 是初值 $sigma_0 > 0$ 的连续解，则在一个短时间区间内以高概率有 $sigma_0\/2 <= sigma_t <= 3 sigma_0\/2$；路径连续性同时提供短时一致控制。`Entropy/Reach.lean`、`Entropy/Reward.lean` 与 `Entropy/Dual.lean` 使用局部化的适应权（乘子）及嵌套时间区间，沿各个尺度估计累积贡献，并通过指数上鞅与 Fatou 引理导出 $sum_(n >= 0) 2^n sqrt(E(r_n)) < infinity$。该论证直接处理适应乘子，不对条件高斯性作任何假设。
+
+充分性方向先对正则化核 $K(t + 1\/(m+1))$ 构造解：`Entropy/ShiftExist.lean` 证明相应的短时存在与一致控制，`Entropy/ChainUpper.lean` 估计停时噪声增量，`Entropy/UniformSecond.lean` 与 `Entropy/NoExit.lean` 给出统一的不逃逸界，最后 `Entropy/CauchySV.lean` 与 `Entropy/SolveLimit.lean` 通过 Cauchy 估计和停时估计取极限，得到给定概率空间上满足方程的连续解。
+
+将波动率方程与价格方程联立后，`Criterion/WellIff.lean` 与 `Regular/RGResults.lean` 表明：在 $S_0 > 0$ 与 $B(0) = 0$ 下，完整系统良定当且仅当 $I(K) < infinity$；此时波动率非负、价格为严格局部鞅、解路径唯一，且 $EE_QQ [S_T] < S_0$。对数条件不充分的显式反例取 $lambda_n := 1 \/ r_n$、$b_n := 2^(-n) \/ (n + 1)$，并定义正原子 Laplace 变换 $K_*(t) := 2 e sum_(n >= 0) b_n sqrt(1 + lambda_n) e^(-lambda_n t)$。`Entropy/ExampleLower.lean` 与 `Entropy/ExampleEnergy.lean` 证明能量界 $b_n^2 <= E_*(r_n) - E_*(r_(n+1))$ 与 $sqrt(E_*(r_n)) <= 16 e b_n$；前者迫使尺度和主导调和级数，后者配合二进夹逼给出 $E_*(h) log(1\/h) -> 0$。因此 $K_*$ 完全单调且局部平方可积，却不存在全局连续适应解，即使 $epsilon.alt = 0$。
+
+该连续性判据只覆盖连续适应解，不涉及时间可积弱解等其他解概念，也不覆盖定理 3 的一般核假设或互补参数区 $beta <= kappa_2$。加权条件 $J(K)$ 的等价刻画以及受控截断逼近下 $sup_n I(K_n)$ 的判据见 `RoughLogSVContinuity/README.md` 与 `Entropy/Weighted.lean`、`Entropy/Truncations.lean`。
 
 #bibliography("bibliography.bib", title: "参考文献")
